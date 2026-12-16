@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Good Dose</title>
+  <meta name="description" content="Video istruttivi scelti, a dosi.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Good Dose">
+  <meta name="application-name" content="Good Dose">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main id="app">
+    <div id="stage" class="stage" tabindex="-1" aria-label="Video"></div>
+
+    <div id="dose" class="dose" role="progressbar" aria-label="Dose di oggi" aria-valuemin="0"></div>
+
+    <div class="chrome top-left">
+      <button id="btn-topics" class="icon topics-trigger" type="button" aria-label="Temi" aria-expanded="false" aria-controls="topics">
+        <span class="mini-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <div id="topics" class="topics" hidden></div>
+    </div>
+
+    <nav class="chrome top-right" aria-label="Menu">
+      <button id="btn-add" class="icon" type="button" aria-label="Aggiungi un link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="btn-saved" class="icon" type="button" aria-label="Salvati">
+        <svg class="when-feed" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg>
+        <svg class="when-saved" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 9.5l4 2.5-4 2.5z"/></svg>
+      </button>
+      <button id="btn-settings" class="icon" type="button" aria-label="Impostazioni">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></svg>
+      </button>
+    </nav>
+
+    <div class="chrome side" id="side">
+      <button id="btn-save" class="icon big" type="button" aria-label="Salva" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg>
+      </button>
+      <button id="btn-less" class="icon big" type="button" aria-label="Meno così">
+        <svg class="less" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12h7"/></svg>
+        <svg class="trash" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>
+      </button>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+
+    <section id="saved" class="saved" hidden aria-label="Salvati">
+      <div id="saved-grid" class="grid"></div>
+      <p id="saved-empty" class="empty" hidden>Tocca due volte un video per salvarlo.</p>
+    </section>
+
+    <div id="scrim" class="scrim" hidden></div>
+
+    <section id="sheet-link" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Aggiungi un link">
+      <div class="grip" aria-hidden="true"></div>
+      <label class="field">
+        <span class="sr">Link</span>
+        <input id="link-input" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Incolla un link">
+      </label>
+      <p id="link-hint" class="hint"></p>
+      <div id="link-topics" class="pick" role="group" aria-label="Scegli il tema e aggiungi"></div>
+      <ul id="link-list" class="links"></ul>
+    </section>
+
+    <section id="sheet-settings" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Impostazioni">
+      <div class="grip" aria-hidden="true"></div>
+      <div class="row">
+        <span>Dose</span>
+        <div id="set-dose" class="seg" role="radiogroup" aria-label="Clip al giorno"></div>
+      </div>
+      <div class="row">
+        <span id="lbl-short">Solo brevi</span>
+        <button id="set-short" class="switch" type="button" role="switch" aria-labelledby="lbl-short"></button>
+      </div>
+      <div id="set-weights" class="weights"></div>
+      <div id="set-channels" class="channels"></div>
+      <div class="row danger">
+        <button id="reset" class="textbtn" type="button">Azzera i miei dati</button>
+        <span id="reset-confirm" class="confirm" hidden>
+          <button id="reset-no" class="textbtn" type="button">Annulla</button>
+          <button id="reset-yes" class="textbtn red" type="button">Azzera tutto</button>
+        </span>
+      </div>
+      <p id="feed-date" class="foot"></p>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+{
+  "updated": "2026-12-16",
+  "channels": [
+    {
+      "id": "UCKssZEARhK7TT_5DEZmtMpw",
+      "name": "Datapizza",
+      "handle": "@datapizza",
+      "topic": "tech",
+      "lang": "it",
+      "shorts": true,
+      "why": "IA e tech spiegate in breve: modelli, strumenti, novità del settore"
+    },
+    {
+      "id": "UCnDDucQDLncrauOCmanCIgw",
+      "name": "morrolinux",
+      "handle": "@morrolinux",
+      "topic": "tech",
+      "lang": "it",
+      "shorts": false,
+      "why": "Linux, self-hosting, sicurezza e homelab spiegati in pratica"
+    },
+    {
+      "id": "UCsBjURrPoezykLs9EqgamOA",
+      "name": "Fireship",
+      "handle": "@Fireship",
+      "topic": "tech",
+      "lang": "en",
+      "shorts": false,
+      "why": "Notizie e concetti di programmazione e IA in video rapidi"
+    },
+    {
+      "id": "UCbfYPyITQ-7l4upoX8nvctg",
+      "name": "Two Minute Papers",
+      "handle": "@TwoMinutePapers",
+      "topic": "tech",
+      "lang": "en",
+      "shorts": false,
+      "why": "Ricerca in IA e grafica spiegata a partire dai paper"
+    },
+    {
+      "id": "UCZgt6AzoyjslHTC9dz0UoTw",
+      "name": "ByteByteGo",
+      "handle": "@ByteByteGo",
+      "topic": "tech",
+      "lang": "en",
+      "shorts": false,
+      "why": "System design e architetture software con schemi chiari"
+    },
+    {
+      "id": "UCx7EWheHmjCW3vX8K2d09vg",
+      "name": "Geopop",
+      "handle": "@geopop",
+      "topic": "innovazione",
+      "lang": "it",
+      "shorts": true,
+      "why": "Scienza, tecnologia e mondo spiegati con animazioni"
+    },
+    {
+      "id": "UCQPnCKNfzKn4OmPrx1KDWvg",
+      "name": "Entropy for Life - Giacomo Moro Mauretto",
+      "handle": "@EntropyforLife",
+      "topic": "innovazione",
+      "lang": "it",
+      "shorts": false,
+      "why": "Biologia, evoluzione e ambiente con fonti scientifiche"
+    },
+    {
+      "id": "UCHRTziAevLPgAE9Y5VhSs5g",
+      "name": "link4universe",
+      "handle": "@link4universe",
+      "topic": "innovazione",
+      "lang": "it",
+      "shorts": false,
+      "why": "Spazio e lanci in diretta commentati da Adrian Fartade"
+    },
+    {
+      "id": "UCS3A3xIUdDdRIfgkqkRKeoA",
+      "name": "Pagella Politica",
+      "handle": "@Pagellapolitica",
+      "topic": "politica",
+      "lang": "it",
+      "shorts": true,
+      "why": "Fact-checking delle dichiarazioni dei politici di ogni schieramento"
+    },
+    {
+      "id": "UCZM5aON36Iw0o0ngTaQSWVA",
+      "name": "Will Media",
+      "handle": "@willmedia",
+      "topic": "politica",
+      "lang": "it",
+      "shorts": true,
+      "why": "Attualità e politica spiegate in breve (The Essential)"
+    },
+    {
+      "id": "UCz6E3lF72mb6uoJ-mOlNo2A",
+      "name": "Sky tg24",
+      "handle": "@skytg24",
+      "topic": "politica",
+      "lang": "it",
+      "shorts": false,
+      "why": "Telegiornale all-news: politica italiana ed estera, approfondimenti"
+    },
+    {
+      "id": "UC7dCZ28JQUZYno7TSlLKNoQ",
+      "name": "ANSA",
+      "handle": "@ANSA",
+      "topic": "politica",
+      "lang": "it",
+      "shorts": true,
+      "why": "Agenzia di stampa: notizie brevi su politica, economia, esteri"
+    },
+    {
+      "id": "UCRCWJCFoZUvkkWzIqzfBy6g",
+      "name": "Nova Lectio",
+      "handle": "@NovaLectio",
+      "topic": "geopolitica",
+      "lang": "it",
+      "shorts": false,
+      "why": "Geopolitica, storia ed economia con documentari e fonti"
+    },
+    {
+      "id": "UCwnKziETDbHJtx78nIkfYug",
+      "name": "CaspianReport",
+      "handle": "@CaspianReport",
+      "topic": "geopolitica",
+      "lang": "en",
+      "shorts": false,
+      "why": "Analisi geopolitiche di conflitti, potenze e risorse"
+    },
+    {
+      "id": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+      "name": "The Economist",
+      "handle": "@TheEconomist",
+      "topic": "geopolitica",
+      "lang": "en",
+      "shorts": true,
+      "why": "Esteri, economia e scienza spiegati dalla testata britannica"
+    },
+    {
+      "id": "UCpwi0qXsFM5GIhDWYSkUBOw",
+      "name": "EfficaceMente (con Andrea Giuliodori)",
+      "handle": "@EfficaceMente",
+      "topic": "crescita",
+      "lang": "it",
+      "shorts": true,
+      "why": "Abitudini, produttività e crescita personale in pillole"
+    },
+    {
+      "id": "UCBahpZUV9wGy0ZdiVL2rqCA",
+      "name": "Starting Finance",
+      "handle": "@StartingFinance",
+      "topic": "crescita",
+      "lang": "it",
+      "shorts": true,
+      "why": "Economia e finanza quotidiana spiegate in modo semplice"
+    },
+    {
+      "id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "name": "Veritasium",
+      "handle": "@veritasium",
+      "topic": "innovazione",
+      "lang": "en",
+      "shorts": true,
+      "why": "Fisica, ingegneria e scienza spiegate con esperimenti"
+    },
+    {
+      "id": "UCsXVk37bltHxD1rDPwtNM8Q",
+      "name": "Kurzgesagt – In a Nutshell",
+      "handle": "@kurzgesagt",
+      "topic": "innovazione",
+      "lang": "en",
+      "shorts": true,
+      "why": "Scienza, spazio e biologia con animazioni e fonti citate"
+    },
+    {
+      "id": "UCSMqateX8OA2s1wsOR2EgJA",
+      "name": "TLDR News",
+      "handle": "@TLDRnews",
+      "topic": "politica",
+      "lang": "en",
+      "shorts": false,
+      "why": "Politica britannica ed europea spiegata in modo imparziale, con fonti"
+    },
+    {
+      "id": "UCknLrEdhRCp1aegoMqRaCZg",
+      "name": "DW News",
+      "handle": "@dwnews",
+      "topic": "geopolitica",
+      "lang": "en",
+      "shorts": true,
+      "why": "Servizio pubblico tedesco: esteri e geopolitica con analisi brevi"
+    },
+    {
+      "id": "UCP5tjEmvPItGyLhmjdwP7Ww",
+      "name": "RealLifeLore",
+      "handle": "@RealLifeLore",
+      "topic": "geopolitica",
+      "lang": "en",
+      "shorts": false,
+      "why": "Geografia e geopolitica spiegate con mappe animate"
+    },
+    {
+      "id": "UCDXTQ8nWmx_EhZ2v-kp7QxA",
+      "name": "Ben Felix",
+      "handle": "@BenFelixCSI",
+      "topic": "crescita",
+      "lang": "en",
+      "shorts": false,
+      "why": "Finanza personale basata sulla ricerca: miti, rischi, decisioni"
+    },
+    {
+      "id": "UCsooa4yRKGN_zEE8iknghZA",
+      "name": "TED-Ed",
+      "handle": "@TEDEd",
+      "topic": "crescita",
+      "lang": "en",
+      "shorts": false,
+      "why": "Lezioni animate brevi: ragionamento, scienza e storia delle idee"
+    },
+    {
+      "id": "UCvQECJukTDE2i6aCoMnS-Vg",
+      "name": "Big Think",
+      "handle": "@bigthink",
+      "topic": "crescita",
+      "lang": "en",
+      "shorts": true,
+      "why": "Idee di scienziati e pensatori su mente, decisioni e futuro"
+    },
+    {
+      "id": "UC9-y-6csu5WGm29I7JiwpnA",
+      "name": "Computerphile",
+      "handle": "@Computerphile",
+      "topic": "tech",
+      "lang": "en",
+      "shorts": true,
+      "why": "Informatica spiegata da ricercatori: sicurezza, algoritmi, IA"
+    },
+    {
+      "id": "UCR1IuLEqb6UEA_zQ81kwXfg",
+      "name": "Real Engineering",
+      "handle": "@RealEngineering",
+      "topic": "innovazione",
+      "lang": "en",
+      "shorts": true,
+      "why": "Ingegneria di aerei, energia e spazio spiegata con animazioni"
+    },
+    {
+      "id": "UCxzC4EngIsMrPmbm6Nxvb-A",
+      "name": "Scott Manley",
+      "handle": "@scottmanley",
+      "topic": "innovazione",
+      "lang": "en",
+      "shorts": true,
+      "why": "Spazio e missioni spiegati da un astrofisico, con aggiornamenti"
+    },
+    {
+      "id": "UCwP4zsC0r9eqRQOethu5EFg",
+      "name": "Camera dei deputati",
+      "handle": "@cameradeideputati",
+      "topic": "politica",
+      "lang": "it",
+      "shorts": false,
+      "why": "Lavori parlamentari e audizioni della Camera, fonte istituzionale"
+    },
+    {
+      "id": "UCIqrK92MVWSSUqNzN1tuP5A",
+      "name": "il Giornale",
+      "handle": "@ilgiornale",
+      "topic": "politica",
+      "lang": "it",
+      "shorts": true,
+      "why": "Testata nazionale d'area centro-destra, per bilanciare le fonti"
+    },
+    {
+      "id": "UC9ePmjVRHLL8x8vq5fOKflg",
+      "name": "la Repubblica",
+      "handle": "@repubblica",
+      "topic": "politica",
+      "lang": "it",
+      "shorts": true,
+      "why": "Testata nazionale d'area centro-sinistra, per bilanciare le fonti"
+    }
+  ]
+}
