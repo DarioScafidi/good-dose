@@ -74,7 +74,13 @@ export function parseAtom(xml) {
     const title = pick(e, /<title>([\s\S]*?)<\/title>/).replace(/\s+/g, ' ').slice(0, 300);
     const link = pick(e, /<link[^>]*\brel="alternate"[^>]*\bhref="([^"]+)"/) || pick(e, /<link[^>]*\bhref="([^"]+)"[^>]*\brel="alternate"/);
     const kind = /^https?:\/\/(?:www\.|m\.)?youtube\.com\/shorts\//.test(link) ? 'short' : 'video';
-    out.push({ id, title, kind, published: new Date(t).toISOString() });
+    const item = { id, title, kind, published: new Date(t).toISOString() };
+    // statistiche (se il feed le porta): <media:statistics views="…"/>, <media:starRating count="…"/>
+    const views = pick(e, /<media:statistics\b[^>]*\bviews="(\d+)"/);
+    const likes = pick(e, /<media:starRating\b[^>]*\bcount="(\d+)"/);
+    if (views) item.views = Number(views);
+    if (likes) item.likes = Number(likes);
+    out.push(item);
   }
   return out;
 }
@@ -211,6 +217,8 @@ async function main() {
         topic: TOPICS.has(ch.topic) ? ch.topic : 'tech',
         lang: ch.lang === 'en' ? 'en' : 'it',
         published: e.published,
+        ...(Number.isFinite(e.views) ? { views: e.views } : prev && Number.isFinite(prev.views) ? { views: prev.views } : {}),
+        ...(Number.isFinite(e.likes) ? { likes: e.likes } : prev && Number.isFinite(prev.likes) ? { likes: prev.likes } : {}),
       });
     }
   });
