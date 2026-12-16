@@ -1,0 +1,110 @@
+name: iOS TestFlight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - name: Cartella log
+        run: echo "LOGS=$RUNNER_TEMP/xcodelogs" >> "$GITHUB_ENV"
+
+      - name: Controlla i segreti
+        run: |
+          missing=0
+          for s in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
+            if [ -z "${!s}" ]; then
+              echo "::error::Manca il segreto $s (Settings → Secrets and variables → Actions)."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - uses: actions/checkout@v6
+
+      - name: Genera il progetto Xcode
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+          xcodebuild -version
+
+      - name: Chiave App Store Connect
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$KEY")
+          chmod 600 "$KEY"
+          echo "ASC_KEY_PATH=$KEY" >> "$GITHUB_ENV"
+          mkdir -p "$LOGS"
+
+      - name: Archivia
+        run: |
+          set -o pipefail
+          cd ios
+          xcodebuild archive \
+            -project GoodDose.xcodeproj -scheme GoodDose -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/GoodDose.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            > "$LOGS/archive.log" 2>&1 || { tail -n 80 "$LOGS/archive.log"; exit 1; }
+          tail -n 5 "$LOGS/archive.log"
+
+      - name: Esporta e carica su TestFlight
+        run: |
+          set -o pipefail
+          cd ios
+          plutil -replace teamID -string "$APPLE_TEAM_ID" ExportOptions.plist
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/GoodDose.xcarchive" \
+            -exportOptionsPlist ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            > "$LOGS/export.log" 2>&1 || { tail -n 80 "$LOGS/export.log"; exit 1; }
+          tail -n 5 "$LOGS/export.log"
+          echo "Build ${{ github.run_number }} inviata: tra qualche minuto è in TestFlight." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Pulisci i log dai dati dell'account
+        if: failure()
+        run: |
+          mkdir -p "$LOGS"
+          find "${TMPDIR:-/tmp}" -name '*.xcdistributionlogs' -maxdepth 3 -exec cp -R {} "$LOGS/" \; 2>/dev/null || true
+          find "$LOGS" -type f | while read -r f; do
+            for v in "$ASC_KEY_ID" "$ASC_ISSUER_ID" "$APPLE_TEAM_ID"; do
+              [ -n "$v" ] && LC_ALL=C sed -i '' "s|$v|***|g" "$f" 2>/dev/null || true
+            done
+          done
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: xcodebuild-logs
+          path: ${{ runner.temp }}/xcodelogs
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Cancella la chiave
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8
