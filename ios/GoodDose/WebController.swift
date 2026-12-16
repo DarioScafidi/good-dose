@@ -10,6 +10,8 @@ final class WebController: NSObject, ObservableObject, WKNavigationDelegate, WKU
 
     let webView: WKWebView
     private var started = false
+    private let scriptProxy: ScriptMessageProxy
+    private var lastHaptic: TimeInterval = 0
 
     override init() {
         let config = WKWebViewConfiguration()
@@ -32,6 +34,12 @@ final class WebController: NSObject, ObservableObject, WKNavigationDelegate, WKU
             WKUserScript(source: noZoom, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
         )
 
+        // Ponte per la vibrazione: window.webkit.messageHandlers.gooddose.postMessage({haptic: "..."}).
+        // Il proxy tiene un riferimento weak, così userContentController non trattiene il controller.
+        let proxy = ScriptMessageProxy()
+        config.userContentController.add(proxy, name: "gooddose")
+        self.scriptProxy = proxy
+
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.isOpaque = false
         webView.backgroundColor = .black
@@ -49,6 +57,7 @@ final class WebController: NSObject, ObservableObject, WKNavigationDelegate, WKU
         self.webView = webView
 
         super.init()
+        proxy.target = self
         webView.navigationDelegate = self
         webView.uiDelegate = self
     }
@@ -134,6 +143,36 @@ final class WebController: NSObject, ObservableObject, WKNavigationDelegate, WKU
         return nil
     }
 
+    // MARK: - Vibrazione
+
+    fileprivate func receive(_ message: WKScriptMessage) {
+        // Solo dal frame principale del sito: gli iframe (YouTube…) non possono far vibrare.
+        guard message.frameInfo.isMainFrame else { return }
+        let origin = message.frameInfo.securityOrigin
+        guard origin.protocol == "https",
+              origin.host == "darioscafidi.github.io",
+              origin.port == 0 || origin.port == 443 else { return }
+        guard let body = message.body as? [String: Any],
+              let haptic = body["haptic"] as? String else { return }
+
+        let now = ProcessInfo.processInfo.systemUptime
+        guard now - lastHaptic >= 0.04 else { return } // al massimo un impulso ogni 40 ms
+
+        switch haptic {
+        case "light":
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        case "soft":
+            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        case "selection":
+            UISelectionFeedbackGenerator().selectionChanged()
+        case "success":
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        default:
+            return
+        }
+        lastHaptic = now
+    }
+
     // MARK: - Caricamento ed errori
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
@@ -158,5 +197,15 @@ final class WebController: NSObject, ObservableObject, WKNavigationDelegate, WKU
         if nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled { return }
         if nsError.domain == "WebKitErrorDomain" && nsError.code == 102 { return }
         failed = true
+    }
+}
+
+/// Riceve i messaggi JS e li gira al controller tramite un riferimento weak (niente cicli).
+@MainActor
+private final class ScriptMessageProxy: NSObject, WKScriptMessageHandler {
+    weak var target: WebController?
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        target?.receive(message)
     }
 }
