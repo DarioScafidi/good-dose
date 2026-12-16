@@ -1,4 +1,4 @@
-# Spec XcodeGen: in CI `xcodegen generate` crea GoodDose.xcodeproj (non versionato).
+# Spec XcodeGen: sul Mac `xcodegen generate` (lane fastlane ios beta) crea GoodDose.xcodeproj (non versionato).
 name: GoodDose
 
 options:
@@ -11,9 +11,9 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1" # in CI: CURRENT_PROJECT_VERSION=<numero della run>
+    CURRENT_PROJECT_VERSION: "1" # la lane beta lo sostituisce nel progetto generato
     CODE_SIGN_STYLE: Automatic
-    DEVELOPMENT_TEAM: "" # in CI: DEVELOPMENT_TEAM=<team id>
+    DEVELOPMENT_TEAM: "" # la lane beta ci mette il team (mai scritto nel repo: è pubblico)
 
 targets:
   GoodDose:
