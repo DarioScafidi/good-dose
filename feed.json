@@ -1,1 +1,1905 @@
-{"generated": null, "items": []}
+{
+ "generated": "2026-12-16T20:43:51Z",
+ "items": [
+  {
+   "id": "53WgLzbOoHY",
+   "kind": "video",
+   "title": "Trump ramps up pressure on Cuba’s leaders | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T20:30:09.000Z"
+  },
+  {
+   "id": "uHIO0r7KkUg",
+   "kind": "short",
+   "title": "Why is Germany’s far-right AfD targeting public broadcasting? | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T20:25:01.000Z"
+  },
+  {
+   "id": "XvRIVbuUvmc",
+   "kind": "video",
+   "title": "Bruxelles, firmato l’accordo commerciale tra Ue e India",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T20:01:00.000Z"
+  },
+  {
+   "id": "kaugxTou284",
+   "kind": "video",
+   "title": "In Galles l'ultimo murale di Banksy (\"ma era lì da novembre\")",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T19:58:55.000Z"
+  },
+  {
+   "id": "wY7CKmK9G9Y",
+   "kind": "video",
+   "title": "Serbia, continua incessante l'opera dei soccorritori fra le macerie",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T19:57:12.000Z"
+  },
+  {
+   "id": "YyrA8VNj71I",
+   "kind": "video",
+   "title": "Why Ukraine is secretly fighting wars in Africa",
+   "channel": "CaspianReport",
+   "channelId": "UCwnKziETDbHJtx78nIkfYug",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T19:52:22.000Z"
+  },
+  {
+   "id": "v2Wkx6AEyBM",
+   "kind": "video",
+   "title": "Russian strikes leave Ukrainians facing freezing homes and water shortages | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T19:45:00.000Z"
+  },
+  {
+   "id": "nnIBaUe4S3I",
+   "kind": "short",
+   "title": "Oppido: “Il ricordo di Domenico mi accompagnerà per sempre, ho fatto di tutto per salvarlo”",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T19:04:03.000Z"
+  },
+  {
+   "id": "_I1Hdf83Ryo",
+   "kind": "video",
+   "title": "EU and India seal historic trade deal covering nearly 2 billion people | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T18:50:01.000Z"
+  },
+  {
+   "id": "6zPzy1ppc0A",
+   "kind": "video",
+   "title": "Firmato accordo commerciale tra Ue e India. Von der Leyen: \"Madre di tutti gli accordi\"",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T18:30:41.000Z"
+  },
+  {
+   "id": "VY-2RNagvJM",
+   "kind": "video",
+   "title": "Garlasco, Garofano arriva in procura a Pavia: \"Sono tranquillissimo\"",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T18:29:39.000Z"
+  },
+  {
+   "id": "OvdNoZfYS4g",
+   "kind": "video",
+   "title": "Russia-Ucraina, il più grande scambio di prigionieri",
+   "channel": "Sky tg24",
+   "channelId": "UCz6E3lF72mb6uoJ-mOlNo2A",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T18:25:41.000Z"
+  },
+  {
+   "id": "7CHWkXN3oQE",
+   "kind": "video",
+   "title": "Ucraina, Fratoianni: \"AVS farà proposta di mediazione\"",
+   "channel": "Sky tg24",
+   "channelId": "UCz6E3lF72mb6uoJ-mOlNo2A",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T18:24:59.000Z"
+  },
+  {
+   "id": "7KAXfD4EBWI",
+   "kind": "video",
+   "title": "Ucraina, donna muore nell'incendio dopo il raid russo",
+   "channel": "Sky tg24",
+   "channelId": "UCz6E3lF72mb6uoJ-mOlNo2A",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T18:24:10.000Z"
+  },
+  {
+   "id": "D38cWPh-_ig",
+   "kind": "short",
+   "title": "Who is really behind the massive EU-India trade deal? | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T17:55:42.000Z"
+  },
+  {
+   "id": "ElVSJc7ya7c",
+   "kind": "video",
+   "title": "The African Dictator Iceberg Begins",
+   "channel": "RealLifeLore",
+   "channelId": "UCP5tjEmvPItGyLhmjdwP7Ww",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T17:53:00.000Z"
+  },
+  {
+   "id": "71RlStm_g6Q",
+   "kind": "short",
+   "title": "Spari dell’Idf su missione Onu in Siria: tre morti e 15 feriti. Eisenkot: “Profondo rammarico”",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T17:25:17.000Z"
+  },
+  {
+   "id": "mvFoOJHaU0g",
+   "kind": "short",
+   "title": "È il \"Dunesday\": l'emozione degli spettatori dopo la visione di Avengers e Dune",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T17:15:46.000Z"
+  },
+  {
+   "id": "2rR3-6L_X5c",
+   "kind": "short",
+   "title": "Ukraine divides G20 | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T17:08:45.000Z"
+  },
+  {
+   "id": "BpLJyY9MxeU",
+   "kind": "short",
+   "title": "La frase da lasciare nel 2026 (se vuoi mantenere i buoni propositi)",
+   "channel": "EfficaceMente (con Andrea Giuliodori)",
+   "channelId": "UCpwi0qXsFM5GIhDWYSkUBOw",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-16T17:00:12.000Z"
+  },
+  {
+   "id": "uEretY2MGY8",
+   "kind": "short",
+   "title": "Perché il PANE è sempre più COSTOSO?",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-16T16:59:17.000Z"
+  },
+  {
+   "id": "BhV30fPTsG0",
+   "kind": "short",
+   "title": "Skydive è FOLLE!",
+   "channel": "Datapizza",
+   "channelId": "UCKssZEARhK7TT_5DEZmtMpw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-16T16:57:26.000Z"
+  },
+  {
+   "id": "nJ0HSYaWtEM",
+   "kind": "video",
+   "title": "Is the US loosening its grip on AI chip exports to China? | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T16:50:29.000Z"
+  },
+  {
+   "id": "tzANW-B8sZE",
+   "kind": "short",
+   "title": "L’IA entra negli studi legali: “Praticanti, imparate a usarla”",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T16:40:13.000Z"
+  },
+  {
+   "id": "XgcLIQSMKw8",
+   "kind": "video",
+   "title": "Generazione Europa, passo indietro parlamento su Green Deal",
+   "channel": "Sky tg24",
+   "channelId": "UCz6E3lF72mb6uoJ-mOlNo2A",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T16:32:25.000Z"
+  },
+  {
+   "id": "Zs9qvAN2BP8",
+   "kind": "short",
+   "title": "Are scientists close to slowing the biological clock? | The Economist",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T16:30:34.000Z"
+  },
+  {
+   "id": "mM6kdu7Omy0",
+   "kind": "video",
+   "title": "La stretta di mano tra Meloni e Trump: lei fa per andarsene subito ma lui la trattiene",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T16:22:18.000Z"
+  },
+  {
+   "id": "Mds14-3XlSc",
+   "kind": "video",
+   "title": "Salvini: \"No a ulteriori invii di armi a Kiev\"",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T16:22:15.000Z"
+  },
+  {
+   "id": "1IhTeTHvmJ8",
+   "kind": "short",
+   "title": "German Chancellor replies to Russia's Lavrov | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T16:15:52.000Z"
+  },
+  {
+   "id": "fPHhVWjkzgU",
+   "kind": "short",
+   "title": "Vestito da Babbo Natale va in questura",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T16:15:02.000Z"
+  },
+  {
+   "id": "fFcc8vbvjvA",
+   "kind": "short",
+   "title": "Rapina in villa, il video di Andrea Ruscica: si vede uno della banda che carica la pistola",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T15:55:33.000Z"
+  },
+  {
+   "id": "JlKQPdSEG6g",
+   "kind": "short",
+   "title": "In Germania organizzano un mercatino di Natale a 17 metri di profondità",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T15:45:54.000Z"
+  },
+  {
+   "id": "NJJBVJ8m4ps",
+   "kind": "short",
+   "title": "Is the G20 still up to the job? | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T15:34:37.000Z"
+  },
+  {
+   "id": "proERYqOh0U",
+   "kind": "short",
+   "title": "Nebbia e sole trasformano Perugia in un dipinto",
+   "channel": "la Repubblica",
+   "channelId": "UC9ePmjVRHLL8x8vq5fOKflg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T15:22:32.000Z"
+  },
+  {
+   "id": "aRkgTios0_g",
+   "kind": "video",
+   "title": "TESTAMENTO O DONAZIONE: Cosa conviene? | Grano, parliamo di soldi senza vergogna",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T15:00:33.000Z"
+  },
+  {
+   "id": "ePvpdsQUFqQ",
+   "kind": "video",
+   "title": "Why Distributed Systems Crash Under Load (The Microsoft Bug) - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-16T14:00:33.000Z"
+  },
+  {
+   "id": "ajNUYQH4TXg",
+   "kind": "short",
+   "title": "Wanted: Spies | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T13:00:04.000Z"
+  },
+  {
+   "id": "VNEms2ewa8o",
+   "kind": "short",
+   "title": "Cos'è l'agricoltura di precisione e come sta cambiando il settore con droni e sensori",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-16T12:00:37.000Z"
+  },
+  {
+   "id": "y3AeX7TliRA",
+   "kind": "short",
+   "title": "India mine collapse death toll rises | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T11:57:44.000Z"
+  },
+  {
+   "id": "rW4E-MEFVZo",
+   "kind": "short",
+   "title": "Una mappa con tutti gli indirizzi IPv4 di internet 🗺️",
+   "channel": "Datapizza",
+   "channelId": "UCKssZEARhK7TT_5DEZmtMpw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-16T11:10:17.000Z"
+  },
+  {
+   "id": "ds-CCK_zPv0",
+   "kind": "short",
+   "title": "La musica deve temere l'AI?",
+   "channel": "Datapizza",
+   "channelId": "UCKssZEARhK7TT_5DEZmtMpw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-16T11:00:27.000Z"
+  },
+  {
+   "id": "_pMw05oomiU",
+   "kind": "short",
+   "title": "Germany opens first center to assess potential young army recruits | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-16T10:54:15.000Z"
+  },
+  {
+   "id": "WsdgTvE8N4A",
+   "kind": "video",
+   "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
+   "channel": "Two Minute Papers",
+   "channelId": "UCbfYPyITQ-7l4upoX8nvctg",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-16T10:26:22.000Z"
+  },
+  {
+   "id": "RTBn0fHG6Ns",
+   "kind": "short",
+   "title": "La Francia vuole costruire nuovi reattori nucleari #shorts",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T10:22:56.000Z"
+  },
+  {
+   "id": "hu3pA_TgcQM",
+   "kind": "short",
+   "title": "Tajani agli ambasciatori: “due guerre, ora più diplomazia” #ansa #news",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T10:10:01.000Z"
+  },
+  {
+   "id": "nXDXQR0HWkE",
+   "kind": "short",
+   "title": "La speranza di Kean dopo Crans Montana: “La tragedia non mi ha cambiato, dalla vita prenderò tutto”",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T09:37:40.000Z"
+  },
+  {
+   "id": "LSa8Yf5EoLE",
+   "kind": "short",
+   "title": "Photoansa 2026 a Milano: \"Anno difficile da raccontare, ma la speranza è nel capitolo sulle donne\"",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T09:36:43.000Z"
+  },
+  {
+   "id": "-wpUNv_wx5s",
+   "kind": "short",
+   "title": "Tajani agli ambasciatori: “Due guerre, ora più diplomazia\" #ansa #news",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T09:36:05.000Z"
+  },
+  {
+   "id": "Z_YpBKq0IDs",
+   "kind": "short",
+   "title": "Roma, Carolina Kostner incanta con lo show sul ghiaccio a Colle Oppio #ansa #news",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T09:35:22.000Z"
+  },
+  {
+   "id": "DWOH5K4iz6M",
+   "kind": "short",
+   "title": "Imprenditori sequestrati in casa a Milano con i figli e rapinati #ansa #news",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T09:34:39.000Z"
+  },
+  {
+   "id": "bOWO6BEqLVk",
+   "kind": "short",
+   "title": "Tra divani e cucine, maratona indoor all’Ikea di Croydon #ansa #news",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T09:33:55.000Z"
+  },
+  {
+   "id": "A0Y-1T-H8k8",
+   "kind": "short",
+   "title": "Da Praga a Milano ‘Original Seok’ dedica un murale a Baresi #ansa #news",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T09:33:07.000Z"
+  },
+  {
+   "id": "Z_kiqXzFLTY",
+   "kind": "video",
+   "title": "PHOTOANSA, De Alessandri: cosa più importante quest’anno è la certificazione per la parità di genere",
+   "channel": "ANSA",
+   "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T09:16:10.000Z"
+  },
+  {
+   "id": "YozUzZbMO9s",
+   "kind": "short",
+   "title": "Cos'è l'Infinity Vision di Avengers Doomsday? Facciamo chiarezza",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-16T06:00:29.000Z"
+  },
+  {
+   "id": "kz9_DERNUNs",
+   "kind": "video",
+   "title": "AfD annuncia un ufficio per la REMIGRAZIONE nella prima regione che governa | The Essential",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-16T00:15:28.000Z"
+  },
+  {
+   "id": "Lf5KHku7fQ8",
+   "kind": "video",
+   "title": "La storia geologica della Sicilia (spoiler, è fatta di 3 pezzi diversi)",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-15T17:30:10.000Z"
+  },
+  {
+   "id": "mAJB6NYLSMc",
+   "kind": "short",
+   "title": "Quando la tua testa ti dice «lascia perdere»",
+   "channel": "EfficaceMente (con Andrea Giuliodori)",
+   "channelId": "UCpwi0qXsFM5GIhDWYSkUBOw",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-15T17:00:31.000Z"
+  },
+  {
+   "id": "jbh0Rh2-U8A",
+   "kind": "short",
+   "title": "L'AI usa libri PIRATATI per ADDESTRARSI",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-15T17:00:27.000Z"
+  },
+  {
+   "id": "j2IWjZe09q8",
+   "kind": "video",
+   "title": "Is this the worst sound in the world? - Shannon Odell",
+   "channel": "TED-Ed",
+   "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-12-15T16:00:06.000Z"
+  },
+  {
+   "id": "h_eoe--f5Jk",
+   "kind": "video",
+   "title": "The Most Terrifying Virus on Earth",
+   "channel": "Kurzgesagt – In a Nutshell",
+   "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-15T15:00:07.000Z"
+  },
+  {
+   "id": "wz56FeQUdpA",
+   "kind": "short",
+   "title": "Tipo Google Maps ma per il traffico Internet 🌊👇",
+   "channel": "Datapizza",
+   "channelId": "UCKssZEARhK7TT_5DEZmtMpw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-15T14:45:49.000Z"
+  },
+  {
+   "id": "QazQbr7aFWo",
+   "kind": "short",
+   "title": "Why does everything important run on Linux?",
+   "channel": "Veritasium",
+   "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-15T14:00:07.000Z"
+  },
+  {
+   "id": "OqRiufhCEYI",
+   "kind": "video",
+   "title": "LIS - Comunicazioni del Presidente del Consiglio in vista del consiglio europeo 17/18 dicembre 2026",
+   "channel": "Camera dei deputati",
+   "channelId": "UCwP4zsC0r9eqRQOethu5EFg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-15T13:41:40.000Z"
+  },
+  {
+   "id": "OvlxQGTuwow",
+   "kind": "video",
+   "title": "OpenAI’s GPT 6.3 Astra Is Getting Harder To Control",
+   "channel": "Two Minute Papers",
+   "channelId": "UCbfYPyITQ-7l4upoX8nvctg",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-15T12:39:27.000Z"
+  },
+  {
+   "id": "47r6QL85ic0",
+   "kind": "video",
+   "title": "\"Ho eradicato i Mufloni dell'isola del Giglio\". ADESS0 PARLO IO!",
+   "channel": "Entropy for Life - Giacomo Moro Mauretto",
+   "channelId": "UCQPnCKNfzKn4OmPrx1KDWvg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-15T11:28:01.000Z"
+  },
+  {
+   "id": "XuqpYiZlwLo",
+   "kind": "short",
+   "title": "Un modello generalista che fa l'ispettore di cantiere senza essere stato addestrato per farlo 🤯",
+   "channel": "Datapizza",
+   "channelId": "UCKssZEARhK7TT_5DEZmtMpw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-15T10:00:29.000Z"
+  },
+  {
+   "id": "ADC4HXWVLnE",
+   "kind": "video",
+   "title": "Cosa cambia davvero con GPT-6.3 Astra?",
+   "channel": "Datapizza",
+   "channelId": "UCKssZEARhK7TT_5DEZmtMpw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-15T09:44:13.000Z"
+  },
+  {
+   "id": "D-igDWktSgM",
+   "kind": "video",
+   "title": "Giovedì 03 Dicembre 2026 ore 15:30 Fabio Mussi e la Sinistra - Il coraggio e la coerenza",
+   "channel": "Camera dei deputati",
+   "channelId": "UCwP4zsC0r9eqRQOethu5EFg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-15T09:28:19.000Z"
+  },
+  {
+   "id": "R3Iqqj9xUf8",
+   "kind": "video",
+   "title": "Venerdì 11 Dicembre 2026 ore 10:00 Audizione Fattori",
+   "channel": "Camera dei deputati",
+   "channelId": "UCwP4zsC0r9eqRQOethu5EFg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-15T09:21:38.000Z"
+  },
+  {
+   "id": "xNklfJjqkvo",
+   "kind": "video",
+   "title": "Mercoledì 09 Dicembre 2026 ore 11:00 Audizione Ciciliano",
+   "channel": "Camera dei deputati",
+   "channelId": "UCwP4zsC0r9eqRQOethu5EFg",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-15T09:16:23.000Z"
+  },
+  {
+   "id": "VoyIOMD4JFY",
+   "kind": "short",
+   "title": "Perché il GIAPPONE c'entra con le tue BOLLETTE",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-15T08:57:27.000Z"
+  },
+  {
+   "id": "ELvKKTefI50",
+   "kind": "short",
+   "title": "Il campo largo si sta sfaldando sull'Ucraina #shorts",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-15T08:34:36.000Z"
+  },
+  {
+   "id": "TN24P1mbkJM",
+   "kind": "video",
+   "title": "La lunga strada per il successo con Fabio Balsamo // MEZZO PIENO",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-15T07:30:38.000Z"
+  },
+  {
+   "id": "crTs5L0_2Eo",
+   "kind": "video",
+   "title": "La MUSICA nell'era dell'AI",
+   "channel": "Datapizza",
+   "channelId": "UCKssZEARhK7TT_5DEZmtMpw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-15T07:00:06.000Z"
+  },
+  {
+   "id": "BQjIBRt4EEs",
+   "kind": "short",
+   "title": "Perché le cicale le sentiamo, ma non le vediamo mai?",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-15T06:00:26.000Z"
+  },
+  {
+   "id": "drJFU-RshSs",
+   "kind": "video",
+   "title": "L’Italia NON vuole rinunciare ai TURISTI russi, divisioni a Bruxelles sui VISTI | The Essential",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-15T00:15:15.000Z"
+  },
+  {
+   "id": "ZthkB8Y7GII",
+   "kind": "video",
+   "title": "The First Space Computer - Can It Really Fly A Spaceship?",
+   "channel": "Scott Manley",
+   "channelId": "UCxzC4EngIsMrPmbm6Nxvb-A",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-14T19:34:37.000Z"
+  },
+  {
+   "id": "yLpDGpEeU5Q",
+   "kind": "short",
+   "title": "Can this machine help you live longer?",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-14T18:00:39.000Z"
+  },
+  {
+   "id": "kQf7sUyjQ_o",
+   "kind": "video",
+   "title": "OpenAI just crashed Anthropic's trillion-dollar party...",
+   "channel": "Fireship",
+   "channelId": "UCsBjURrPoezykLs9EqgamOA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-14T17:44:23.000Z"
+  },
+  {
+   "id": "tTwzyF9HvQg",
+   "kind": "video",
+   "title": "Se hai avuto la varicella, il virus può riattivarsi come fuoco di Sant’Antonio: sintomi e contagio",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-14T17:30:27.000Z"
+  },
+  {
+   "id": "h-R9dcGJkEw",
+   "kind": "short",
+   "title": "META ARENA: il nuovo POLYMARKET di ZUCKERBERG",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-14T17:00:19.000Z"
+  },
+  {
+   "id": "j6Lk8p3S5e0",
+   "kind": "short",
+   "title": "Perché odio la frase \"non esistono problemi, solo opportunità\"",
+   "channel": "EfficaceMente (con Andrea Giuliodori)",
+   "channelId": "UCpwi0qXsFM5GIhDWYSkUBOw",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-14T17:00:05.000Z"
+  },
+  {
+   "id": "D3EnpVAk3Hc",
+   "kind": "video",
+   "title": "È il desktop Linux meno produttivo di sempre. E lo voglio.",
+   "channel": "morrolinux",
+   "channelId": "UCnDDucQDLncrauOCmanCIgw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-14T17:00:02.000Z"
+  },
+  {
+   "id": "LGnlu8L-3n4",
+   "kind": "short",
+   "title": "Noi non SIAMO il nostro LAVORO",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-14T16:30:14.000Z"
+  },
+  {
+   "id": "5zKxTSua1Ag",
+   "kind": "short",
+   "title": "Memory Safe Languages are NOT a Silver Bullet - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-14T11:30:11.000Z"
+  },
+  {
+   "id": "ziT2dhyhldg",
+   "kind": "video",
+   "title": "Perché l’Europa vuole leggere le nostre chat",
+   "channel": "Nova Lectio",
+   "channelId": "UCRCWJCFoZUvkkWzIqzfBy6g",
+   "topic": "geopolitica",
+   "lang": "it",
+   "published": "2026-12-14T11:29:34.000Z"
+  },
+  {
+   "id": "Ym58pGygrsE",
+   "kind": "short",
+   "title": "Se automatizzi con l'AI ti assumo!",
+   "channel": "Datapizza",
+   "channelId": "UCKssZEARhK7TT_5DEZmtMpw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-14T10:10:14.000Z"
+  },
+  {
+   "id": "T69_ZxoHqtU",
+   "kind": "video",
+   "title": "House Prices Finally Fall: But Why?",
+   "channel": "TLDR News",
+   "channelId": "UCSMqateX8OA2s1wsOR2EgJA",
+   "topic": "politica",
+   "lang": "en",
+   "published": "2026-12-14T09:30:06.000Z"
+  },
+  {
+   "id": "pcAHBLaR3jY",
+   "kind": "video",
+   "title": "DeepMind's AI Is Doing What I Always Hoped AI Would Do",
+   "channel": "Two Minute Papers",
+   "channelId": "UCbfYPyITQ-7l4upoX8nvctg",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-14T08:23:10.000Z"
+  },
+  {
+   "id": "5g4nDorwFAg",
+   "kind": "video",
+   "title": "My God It's Full Of Stars & Galaxies & Nebula - NASA's New Space Telescope",
+   "channel": "Scott Manley",
+   "channelId": "UCxzC4EngIsMrPmbm6Nxvb-A",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-13T20:21:56.000Z"
+  },
+  {
+   "id": "-jlRV1wzNGg",
+   "kind": "short",
+   "title": "Non hai poco tempo, sei poco presente",
+   "channel": "EfficaceMente (con Andrea Giuliodori)",
+   "channelId": "UCpwi0qXsFM5GIhDWYSkUBOw",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-13T17:00:29.000Z"
+  },
+  {
+   "id": "HWeduD3_lO0",
+   "kind": "short",
+   "title": "Cosa c'entra OpenAI con la tragedia di Tumbler Ridge?",
+   "channel": "Datapizza",
+   "channelId": "UCKssZEARhK7TT_5DEZmtMpw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-13T14:00:31.000Z"
+  },
+  {
+   "id": "aFuxCaSKZKo",
+   "kind": "short",
+   "title": "Why 'Low Privilege' Access is still Dangerous - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-13T14:00:01.000Z"
+  },
+  {
+   "id": "C_GgioFRGqs",
+   "kind": "short",
+   "title": "Carne BRASILIANA nella BRESAOLA: STOP. E adesso?",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-12T17:00:22.000Z"
+  },
+  {
+   "id": "tAR7RDAF8Uo",
+   "kind": "short",
+   "title": "Come allargare la tua zona di comfort, invece di uscirne",
+   "channel": "EfficaceMente (con Andrea Giuliodori)",
+   "channelId": "UCpwi0qXsFM5GIhDWYSkUBOw",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-12T17:00:19.000Z"
+  },
+  {
+   "id": "VTf3PI3Gips",
+   "kind": "video",
+   "title": "Putin's war in Ukraine is wrecking Russia | The Economist",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-12T17:00:02.000Z"
+  },
+  {
+   "id": "A2jVyZbmw7A",
+   "kind": "video",
+   "title": "The Insane Engineering of Nokia 3310",
+   "channel": "Real Engineering",
+   "channelId": "UCR1IuLEqb6UEA_zQ81kwXfg",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-12T16:04:26.000Z"
+  },
+  {
+   "id": "4PvhuZ7l758",
+   "kind": "short",
+   "title": "SQL Injection... but for the WHOLE Server? - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-12T14:00:20.000Z"
+  },
+  {
+   "id": "ngE9m5Z2ZGU",
+   "kind": "short",
+   "title": "E' uscito Astra 6.3 ed è DEVASTANTE!",
+   "channel": "Datapizza",
+   "channelId": "UCKssZEARhK7TT_5DEZmtMpw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-12T13:34:17.000Z"
+  },
+  {
+   "id": "C-xzzL6n3_I",
+   "kind": "short",
+   "title": "BITCOIN potrebbe mai SCENDERE a ZERO?",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-12T09:00:03.000Z"
+  },
+  {
+   "id": "4cZVpFAUi20",
+   "kind": "short",
+   "title": "Putin is using “gangster conscription” to fuel his war | The Economist",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-11T18:57:38.000Z"
+  },
+  {
+   "id": "SWKQIBD2AQc",
+   "kind": "video",
+   "title": "Anduril CEO: Who's responsible when AI weapons kill?",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-11T18:39:52.000Z"
+  },
+  {
+   "id": "F9NhxHFTpNs",
+   "kind": "short",
+   "title": "Milano è INSICURA? Il dibattito riprende dopo l’omicidio di Riccardo Argint",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-11T18:26:59.000Z"
+  },
+  {
+   "id": "JQ9DVTD6fGw",
+   "kind": "video",
+   "title": "The company that guards your secrets just lost its own...",
+   "channel": "Fireship",
+   "channelId": "UCsBjURrPoezykLs9EqgamOA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-11T18:08:20.000Z"
+  },
+  {
+   "id": "ndSS1-f_wfA",
+   "kind": "short",
+   "title": "Il segreto per raggiungere qualsiasi obiettivo",
+   "channel": "EfficaceMente (con Andrea Giuliodori)",
+   "channelId": "UCpwi0qXsFM5GIhDWYSkUBOw",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-11T17:38:34.000Z"
+  },
+  {
+   "id": "CDfJBJ6-Zls",
+   "kind": "video",
+   "title": "Strage piazza Fontana, chi organizzò l'attentato e perché i responsabili non furono mai condannati",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-11T17:30:21.000Z"
+  },
+  {
+   "id": "ENOYHsFv4iE",
+   "kind": "video",
+   "title": "Come i MORATTI hanno costruito l’impero del PETROLIO ITALIANO",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-11T17:00:36.000Z"
+  },
+  {
+   "id": "Ci0ph4--8CQ",
+   "kind": "video",
+   "title": "The black hole at the heart of biology | Sean Carroll, Sara Walker, Nick Lane, & more",
+   "channel": "Big Think",
+   "channelId": "UCvQECJukTDE2i6aCoMnS-Vg",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-12-11T14:00:18.000Z"
+  },
+  {
+   "id": "-mv11Y4VGIU",
+   "kind": "short",
+   "title": "How to sneak 'Illegal' characters into Windows - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-11T13:00:14.000Z"
+  },
+  {
+   "id": "UPhfOYCsBwQ",
+   "kind": "short",
+   "title": "La fine di #Netanyahu?",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-11T11:38:53.000Z"
+  },
+  {
+   "id": "7QahpcLV_LA",
+   "kind": "short",
+   "title": "Five of our favourite books of 2026 | The Economist",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-11T11:00:19.000Z"
+  },
+  {
+   "id": "Exm5Ravxyz0",
+   "kind": "short",
+   "title": "Il discorso di Meloni in Parlamento alla prova del fact",
+   "channel": "Pagella Politica",
+   "channelId": "UCS3A3xIUdDdRIfgkqkRKeoA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-11T10:35:23.000Z"
+  },
+  {
+   "id": "cQ0Yo9KpipI",
+   "kind": "video",
+   "title": "Westminster Is Collapsing. Can It Be Saved?",
+   "channel": "TLDR News",
+   "channelId": "UCSMqateX8OA2s1wsOR2EgJA",
+   "topic": "politica",
+   "lang": "en",
+   "published": "2026-12-11T10:30:07.000Z"
+  },
+  {
+   "id": "XqowJLTkHwk",
+   "kind": "short",
+   "title": "Oggi aprire la PARTITA IVA è più FACILE!",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-11T08:30:23.000Z"
+  },
+  {
+   "id": "AMhMZsPBm-g",
+   "kind": "video",
+   "title": "The full Bill Gates interview: the AI risks no government is ready for | The Economist",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-10T21:11:29.000Z"
+  },
+  {
+   "id": "Id6T3Bv5BKc",
+   "kind": "video",
+   "title": "Microsoft's ASP.net vulnerability: NemesIIS - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-10T19:59:25.000Z"
+  },
+  {
+   "id": "gLWCeRRRf2I",
+   "kind": "video",
+   "title": "NASA Is Speed Running Their Nuclear Powered Space Mission",
+   "channel": "Scott Manley",
+   "channelId": "UCxzC4EngIsMrPmbm6Nxvb-A",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-10T18:07:45.000Z"
+  },
+  {
+   "id": "2pVxJIh9ReA",
+   "kind": "short",
+   "title": "How do you stop the rich from moving abroad to avoid tax?",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-10T17:38:19.000Z"
+  },
+  {
+   "id": "LpZfV54NIec",
+   "kind": "short",
+   "title": "O tutto o niente: la convinzione che ti blocca",
+   "channel": "EfficaceMente (con Andrea Giuliodori)",
+   "channelId": "UCpwi0qXsFM5GIhDWYSkUBOw",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-10T17:31:16.000Z"
+  },
+  {
+   "id": "6R-u-_EFzHA",
+   "kind": "video",
+   "title": "Hypersail è una Ferrari che vola sull'acqua: come funziona la barca a vela",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-10T17:30:22.000Z"
+  },
+  {
+   "id": "gMIxDRWCl-U",
+   "kind": "short",
+   "title": "MEDALLION FUND: il fondo BASATO SU ALGORITMI che rende ogni anno il 30%",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-10T17:00:36.000Z"
+  },
+  {
+   "id": "YByCRpujRv0",
+   "kind": "video",
+   "title": "Telemedicina, con Medihospes la sanità del futuro passa dalle cure a domicilio",
+   "channel": "il Giornale",
+   "channelId": "UCIqrK92MVWSSUqNzN1tuP5A",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-10T16:56:12.000Z"
+  },
+  {
+   "id": "m-C-iLN2Q-U",
+   "kind": "video",
+   "title": "Mercedes CLA Shooting Brake Hybrid: 211 CV, consumi da diesel e spazio da station wagon",
+   "channel": "il Giornale",
+   "channelId": "UCIqrK92MVWSSUqNzN1tuP5A",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-10T16:54:41.000Z"
+  },
+  {
+   "id": "3f2Oi4Dsi-k",
+   "kind": "video",
+   "title": "Could the US Navy sustain a long war with China?",
+   "channel": "CaspianReport",
+   "channelId": "UCwnKziETDbHJtx78nIkfYug",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-10T16:07:12.000Z"
+  },
+  {
+   "id": "5mjY5quS6Q8",
+   "kind": "video",
+   "title": "Fai queste 5 cose per 30 giorni e diventa irriconoscibile",
+   "channel": "EfficaceMente (con Andrea Giuliodori)",
+   "channelId": "UCpwi0qXsFM5GIhDWYSkUBOw",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-10T16:00:21.000Z"
+  },
+  {
+   "id": "k2dtM-sC1-o",
+   "kind": "short",
+   "title": "Defence boss is “weirdly ok” with assassination risk | The Economist",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-10T11:14:31.000Z"
+  },
+  {
+   "id": "rN_bG2HsAwg",
+   "kind": "video",
+   "title": "Smonto un video su Evoluzione Umana e Alieni di Omega Click",
+   "channel": "Entropy for Life - Giacomo Moro Mauretto",
+   "channelId": "UCQPnCKNfzKn4OmPrx1KDWvg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-10T11:02:16.000Z"
+  },
+  {
+   "id": "BsfkD3cw1fU",
+   "kind": "video",
+   "title": "NVIDIA's AI Just Made Game Physics Insanely Fast",
+   "channel": "Two Minute Papers",
+   "channelId": "UCbfYPyITQ-7l4upoX8nvctg",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-10T09:22:15.000Z"
+  },
+  {
+   "id": "_6KDyh2q47w",
+   "kind": "short",
+   "title": "Will the Democrats upend the electoral college? | The Economist",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-09T23:00:05.000Z"
+  },
+  {
+   "id": "UiZvk0CbId4",
+   "kind": "video",
+   "title": "Anthropic's mathematician is hiding his work from OpenAI...",
+   "channel": "Fireship",
+   "channelId": "UCsBjURrPoezykLs9EqgamOA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-09T22:22:11.000Z"
+  },
+  {
+   "id": "u8V1trxeehk",
+   "kind": "video",
+   "title": "Still No Starlink Launches? - Deep Space Updates December 9th.",
+   "channel": "Scott Manley",
+   "channelId": "UCxzC4EngIsMrPmbm6Nxvb-A",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-09T18:45:16.000Z"
+  },
+  {
+   "id": "BgmWITCsVZE",
+   "kind": "short",
+   "title": "Ep. 44 (versione minima 😅)",
+   "channel": "EfficaceMente (con Andrea Giuliodori)",
+   "channelId": "UCpwi0qXsFM5GIhDWYSkUBOw",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-09T16:17:13.000Z"
+  },
+  {
+   "id": "2i-S2N7cENw",
+   "kind": "short",
+   "title": "What produces most of the oxygen on Earth?",
+   "channel": "Veritasium",
+   "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-09T14:38:37.000Z"
+  },
+  {
+   "id": "7U_OV627jac",
+   "kind": "video",
+   "title": "Il Regno Unito è prigioniero della sua geografia. Ecco perché",
+   "channel": "Nova Lectio",
+   "channelId": "UCRCWJCFoZUvkkWzIqzfBy6g",
+   "topic": "geopolitica",
+   "lang": "it",
+   "published": "2026-12-09T11:20:57.000Z"
+  },
+  {
+   "id": "gHDxuQqdLDo",
+   "kind": "video",
+   "title": "Will Spain Make a Play for Gibraltar?",
+   "channel": "TLDR News",
+   "channelId": "UCSMqateX8OA2s1wsOR2EgJA",
+   "topic": "politica",
+   "lang": "en",
+   "published": "2026-12-09T10:00:21.000Z"
+  },
+  {
+   "id": "QI9qYPwZ7Gk",
+   "kind": "short",
+   "title": "L'idroscalo di Milano era un aeroporto sull'acqua!",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-09T06:00:23.000Z"
+  },
+  {
+   "id": "jsUBuQz76xc",
+   "kind": "short",
+   "title": "The tiny metal strip that DOOMED Concorde",
+   "channel": "Real Engineering",
+   "channelId": "UCR1IuLEqb6UEA_zQ81kwXfg",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-08T18:53:09.000Z"
+  },
+  {
+   "id": "hrISPUpa3sc",
+   "kind": "video",
+   "title": "How to walk correctly - Allegra Pearl",
+   "channel": "TED-Ed",
+   "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-12-08T16:00:56.000Z"
+  },
+  {
+   "id": "vlJgNKa8qUM",
+   "kind": "video",
+   "title": "The science exists. The business model didn’t — until now. | Neil Kumar",
+   "channel": "Big Think",
+   "channelId": "UCvQECJukTDE2i6aCoMnS-Vg",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-12-08T14:00:32.000Z"
+  },
+  {
+   "id": "23lQQeNM_00",
+   "kind": "short",
+   "title": "Cosa si festeggia davvero all'Immacolata? Non il concepimento di Gesù",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-08T06:00:32.000Z"
+  },
+  {
+   "id": "ICptdNWO4S0",
+   "kind": "video",
+   "title": "PHP's biggest defender just rebuilt his life's work in Rust...",
+   "channel": "Fireship",
+   "channelId": "UCsBjURrPoezykLs9EqgamOA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-07T20:21:17.000Z"
+  },
+  {
+   "id": "WHux_k4Y8Lg",
+   "kind": "short",
+   "title": "How cheap drones make drug gangs more deadly | The Economist",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-07T19:30:24.000Z"
+  },
+  {
+   "id": "_opk2rZzUEg",
+   "kind": "short",
+   "title": "The Flaw in This Nuclear Fusion Breakthrough",
+   "channel": "Real Engineering",
+   "channelId": "UCR1IuLEqb6UEA_zQ81kwXfg",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-07T18:39:56.000Z"
+  },
+  {
+   "id": "7-gYFd4Qquo",
+   "kind": "video",
+   "title": "RustFS: bellissimo, completo e open source… per ora",
+   "channel": "morrolinux",
+   "channelId": "UCnDDucQDLncrauOCmanCIgw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-12-07T17:00:22.000Z"
+  },
+  {
+   "id": "A_5xGnBny0k",
+   "kind": "video",
+   "title": "Stealth is so much weirder than I thought...",
+   "channel": "Veritasium",
+   "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-07T16:43:48.000Z"
+  },
+  {
+   "id": "_ak28Nr7JAU",
+   "kind": "short",
+   "title": "Could You Have Two Hearts?",
+   "channel": "Kurzgesagt – In a Nutshell",
+   "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-07T15:00:03.000Z"
+  },
+  {
+   "id": "dwnXdtdZluI",
+   "kind": "short",
+   "title": "Quante partite bisogna vincere per diventare il campione del più grande campionato del mondo?",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-07T06:00:39.000Z"
+  },
+  {
+   "id": "63Lg43TGwJg",
+   "kind": "short",
+   "title": "El Salvador contro le gang di Haiti #shorts",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-06T17:00:39.000Z"
+  },
+  {
+   "id": "7ho6vc1HCuE",
+   "kind": "short",
+   "title": "The End of \"Set & Forget\" Security - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-06T13:00:30.000Z"
+  },
+  {
+   "id": "Wt1upLNFeDg",
+   "kind": "video",
+   "title": "The El Salvador-Haiti Situation is INSANE",
+   "channel": "RealLifeLore",
+   "channelId": "UCP5tjEmvPItGyLhmjdwP7Ww",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-05T17:58:21.000Z"
+  },
+  {
+   "id": "wD6PIkC2mBg",
+   "kind": "short",
+   "title": "Quantum Computer Bigger than the Observable Universe? - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-05T17:30:13.000Z"
+  },
+  {
+   "id": "oE9SXk9zR2s",
+   "kind": "short",
+   "title": "Touching The Smallest Asteroid - China Finally Share Images Of Kami’oalewa",
+   "channel": "Scott Manley",
+   "channelId": "UCxzC4EngIsMrPmbm6Nxvb-A",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-05T16:27:27.000Z"
+  },
+  {
+   "id": "_wpj-7r_Exs",
+   "kind": "video",
+   "title": "A New Way to Achieve Nuclear Fusion: Pacific Fusion",
+   "channel": "Real Engineering",
+   "channelId": "UCR1IuLEqb6UEA_zQ81kwXfg",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-05T16:00:06.000Z"
+  },
+  {
+   "id": "Lz9FwIaCNIE",
+   "kind": "short",
+   "title": "There Is a Secret World Beneath Your Feet!",
+   "channel": "Kurzgesagt – In a Nutshell",
+   "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-05T15:00:14.000Z"
+  },
+  {
+   "id": "ySPD60VySFA",
+   "kind": "video",
+   "title": "La Finlandia si prepara davvero alla guerra con la Russia?",
+   "channel": "Nova Lectio",
+   "channelId": "UCRCWJCFoZUvkkWzIqzfBy6g",
+   "topic": "geopolitica",
+   "lang": "it",
+   "published": "2026-12-05T11:29:38.000Z"
+  },
+  {
+   "id": "rVdHWOrE4N0",
+   "kind": "video",
+   "title": "Why the UK’s Plan for a ‘Netflix Tax’ is Backfiring",
+   "channel": "TLDR News",
+   "channelId": "UCSMqateX8OA2s1wsOR2EgJA",
+   "topic": "politica",
+   "lang": "en",
+   "published": "2026-12-05T09:30:03.000Z"
+  },
+  {
+   "id": "UYoY0KrOtno",
+   "kind": "short",
+   "title": "Secondo gli studenti dell’Univ. di Sheffield c’è una formula matematica per l’albero “perfetto”",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-05T06:00:03.000Z"
+  },
+  {
+   "id": "lYHr5TjpVBE",
+   "kind": "short",
+   "title": "How gaslighting actually works | Ramani Durvasula",
+   "channel": "Big Think",
+   "channelId": "UCvQECJukTDE2i6aCoMnS-Vg",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-12-04T17:10:40.000Z"
+  },
+  {
+   "id": "509bem1JgRE",
+   "kind": "video",
+   "title": "Come SAN MARINO ha creato un PARADISO FISCALE in mezzo all’ITALIA",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2026-12-04T17:00:20.000Z"
+  },
+  {
+   "id": "Cg6ROOBmBOk",
+   "kind": "short",
+   "title": "This gemstone contains one of Earth's most dangerous minerals",
+   "channel": "Veritasium",
+   "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-04T16:12:15.000Z"
+  },
+  {
+   "id": "lu3m3ROlnfE",
+   "kind": "short",
+   "title": "AI Math Proofs, The Factorization Analogy- Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-04T15:00:05.000Z"
+  },
+  {
+   "id": "kb3fTSKF96Q",
+   "kind": "video",
+   "title": "We’re on the edge of the greatest discovery in history | Michelle Thaller, Brian Cox, David Kipping",
+   "channel": "Big Think",
+   "channelId": "UCvQECJukTDE2i6aCoMnS-Vg",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-12-04T14:00:11.000Z"
+  },
+  {
+   "id": "2EJh6l_JXss",
+   "kind": "short",
+   "title": "The Math that Protects Your Data - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-04T13:00:12.000Z"
+  },
+  {
+   "id": "Ek1mnBOtsF0",
+   "kind": "short",
+   "title": "Il farmaco contro il tumore al pancreas metastatico sarà a carico del SSN: ecco perché è importante",
+   "channel": "Geopop",
+   "channelId": "UCx7EWheHmjCW3vX8K2d09vg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-04T12:00:18.000Z"
+  },
+  {
+   "id": "6Qyp2vygWo4",
+   "kind": "video",
+   "title": "Bill Gates: massive AI cyber attacks are inevitable | The Economist",
+   "channel": "The Economist",
+   "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-12-03T19:09:24.000Z"
+  },
+  {
+   "id": "6pI9UAHmumc",
+   "kind": "short",
+   "title": "D'Alema: \"Non si vince al centro, la sinistra deve dare risposte radicali\"",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-03T17:00:05.000Z"
+  },
+  {
+   "id": "y5uNG-0_HpA",
+   "kind": "video",
+   "title": "The mystery behind one of the world’s deadliest diseases - Cella Wright",
+   "channel": "TED-Ed",
+   "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-12-03T16:01:10.000Z"
+  },
+  {
+   "id": "_Jm620Z6wyo",
+   "kind": "video",
+   "title": "This AI Company Has No Shame",
+   "channel": "Kurzgesagt – In a Nutshell",
+   "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-03T15:00:01.000Z"
+  },
+  {
+   "id": "fRPGuO1zNLE",
+   "kind": "short",
+   "title": "Il nuovo farmaco per il tumore al pancreas #shorts",
+   "channel": "Will Media",
+   "channelId": "UCZM5aON36Iw0o0ngTaQSWVA",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-03T13:53:21.000Z"
+  },
+  {
+   "id": "2xupbb_ULxg",
+   "kind": "video",
+   "title": "Can We Trust an AI Proof of the Riemann Hypothesis? - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-03T13:09:31.000Z"
+  },
+  {
+   "id": "rDZEsqdZMIQ",
+   "kind": "video",
+   "title": "Tutto quello che devi sapere sulla Peste",
+   "channel": "Entropy for Life - Giacomo Moro Mauretto",
+   "channelId": "UCQPnCKNfzKn4OmPrx1KDWvg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-03T11:34:43.000Z"
+  },
+  {
+   "id": "9NEOIXjWeUI",
+   "kind": "short",
+   "title": "Discorsi con i leader politici in quel di Gaza e lodi al martirio",
+   "channel": "il Giornale",
+   "channelId": "UCIqrK92MVWSSUqNzN1tuP5A",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-03T10:13:37.000Z"
+  },
+  {
+   "id": "2s-DTdhnX1k",
+   "kind": "short",
+   "title": "What love bombing really is | Ramani Durvasula",
+   "channel": "Big Think",
+   "channelId": "UCvQECJukTDE2i6aCoMnS-Vg",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-12-02T17:14:19.000Z"
+  },
+  {
+   "id": "gxrej8Wj0DY",
+   "kind": "video",
+   "title": "Live dei resistori: un po' sconcia e con molto latino.",
+   "channel": "Entropy for Life - Giacomo Moro Mauretto",
+   "channelId": "UCQPnCKNfzKn4OmPrx1KDWvg",
+   "topic": "innovazione",
+   "lang": "it",
+   "published": "2026-12-01T20:12:28.000Z"
+  },
+  {
+   "id": "1rQEGKjcVEM",
+   "kind": "video",
+   "title": "Bank Encryption is Not Broken! - Computerphile",
+   "channel": "Computerphile",
+   "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+   "topic": "tech",
+   "lang": "en",
+   "published": "2026-12-01T16:37:34.000Z"
+  },
+  {
+   "id": "o5S5YWSfoK4",
+   "kind": "video",
+   "title": "What is borderline personality disorder? - Anees Bahji",
+   "channel": "TED-Ed",
+   "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-12-01T16:00:54.000Z"
+  },
+  {
+   "id": "or7HNFrK3Lg",
+   "kind": "video",
+   "title": "Something Is Very Wrong Inside Neptune",
+   "channel": "Kurzgesagt – In a Nutshell",
+   "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-01T15:11:25.000Z"
+  },
+  {
+   "id": "EAuscabJPAk",
+   "kind": "short",
+   "title": "Why do astronauts on the International Space Station float?",
+   "channel": "Veritasium",
+   "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-01T14:00:19.000Z"
+  },
+  {
+   "id": "0Kl-3DepV-o",
+   "kind": "video",
+   "title": "Perché paghiamo sempre di più per possedere sempre meno",
+   "channel": "Nova Lectio",
+   "channelId": "UCRCWJCFoZUvkkWzIqzfBy6g",
+   "topic": "geopolitica",
+   "lang": "it",
+   "published": "2026-12-01T11:47:27.000Z"
+  },
+  {
+   "id": "z2bxg2H6SMs",
+   "kind": "video",
+   "title": "Mi danno dell'islamofobo, ma su Hannoun non mi sono mai fatto prendere per i fondelli dalla sinistra",
+   "channel": "il Giornale",
+   "channelId": "UCIqrK92MVWSSUqNzN1tuP5A",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-12-01T11:18:44.000Z"
+  },
+  {
+   "id": "j98aGlNOFzc",
+   "kind": "short",
+   "title": "Crashing NASA's Lunar Lander Simulator",
+   "channel": "Scott Manley",
+   "channelId": "UCxzC4EngIsMrPmbm6Nxvb-A",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-12-01T06:45:16.000Z"
+  },
+  {
+   "id": "M8H5cMjFO1I",
+   "kind": "short",
+   "title": "The signs of a narcissistic relationship | Ramani Durvasula",
+   "channel": "Big Think",
+   "channelId": "UCvQECJukTDE2i6aCoMnS-Vg",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-11-30T17:09:41.000Z"
+  },
+  {
+   "id": "ce3FYcu8sgk",
+   "kind": "video",
+   "title": "How France broke its own political system",
+   "channel": "CaspianReport",
+   "channelId": "UCwnKziETDbHJtx78nIkfYug",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2026-11-30T15:40:03.000Z"
+  },
+  {
+   "id": "_Sj1O-gA-44",
+   "kind": "video",
+   "title": "Un mini PC può davvero sostituire un server?",
+   "channel": "morrolinux",
+   "channelId": "UCnDDucQDLncrauOCmanCIgw",
+   "topic": "tech",
+   "lang": "it",
+   "published": "2026-11-30T10:10:33.000Z"
+  },
+  {
+   "id": "NN__5ki409g",
+   "kind": "short",
+   "title": "What did pre-historic birds look like? | Steve Brusatte",
+   "channel": "Big Think",
+   "channelId": "UCvQECJukTDE2i6aCoMnS-Vg",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-11-27T17:09:04.000Z"
+  },
+  {
+   "id": "uoj1ezJRUvA",
+   "kind": "video",
+   "title": "Physics is approaching the limits of the human mind | Brian Greene: Full Interview",
+   "channel": "Big Think",
+   "channelId": "UCvQECJukTDE2i6aCoMnS-Vg",
+   "topic": "crescita",
+   "lang": "en",
+   "published": "2026-11-27T14:00:18.000Z"
+  },
+  {
+   "id": "t81DrYDi3As",
+   "kind": "short",
+   "title": "Can a roll of tape really make X-rays?",
+   "channel": "Veritasium",
+   "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-11-26T15:20:14.000Z"
+  },
+  {
+   "id": "3X0UcSRQOY4",
+   "kind": "short",
+   "title": "Something in Your Kitchen Could Save Millions of Lives!",
+   "channel": "Kurzgesagt – In a Nutshell",
+   "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "topic": "innovazione",
+   "lang": "en",
+   "published": "2026-11-26T15:00:16.000Z"
+  },
+  {
+   "id": "AU2tECePvMo",
+   "kind": "video",
+   "title": "Tragicomica rissa a sinistra su chi vuole tassarci di più",
+   "channel": "il Giornale",
+   "channelId": "UCIqrK92MVWSSUqNzN1tuP5A",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-11-26T10:38:36.000Z"
+  },
+  {
+   "id": "Y9T5VjDUfus",
+   "kind": "short",
+   "title": "Alla prima della Scala, a Milano, il ruolo di Otello, il Moro, sarà affidato a un tenore bianco",
+   "channel": "il Giornale",
+   "channelId": "UCIqrK92MVWSSUqNzN1tuP5A",
+   "topic": "politica",
+   "lang": "it",
+   "published": "2026-11-26T10:04:51.000Z"
+  }
+ ]
+}
