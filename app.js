@@ -12,6 +12,22 @@
     { id: 'crescita', name: 'Crescita' },
   ];
   const TOPIC_IDS = TOPICS.map((t) => t.id);
+  // canali orizzontali: si scorre di lato per cambiare tema
+  const TABS = [{ id: 'all', name: 'Tutti' }, ...TOPICS];
+  const TAB_IDS = TABS.map((t) => t.id);
+  // gradimenti imparati: logaritmo del fattore, decadimento verso 0 (~30 giorni)
+  const PREF_MAX = 1.6;
+  const PREF_TAU_MS = 10 * 86400e3;
+  const PREF = {
+    wow: { ch: 0.7, tp: 0.2 },
+    bore: { ch: -0.7, tp: -0.15 },
+    watched: { ch: 0.12, tp: 0.03 },
+    skipped: { ch: -0.12, tp: -0.03 },
+  };
+  const SKIP_MS = 2000;
+  const SWIPE_DECIDE = 12;
+  const SWIPE_MIN = 60;
+  const PRELOAD_MS = 350;
   const DOSES = [10, 15, 25];
   const WEIGHTS = [
     { v: 0.5, label: 'Poco' },
@@ -58,6 +74,13 @@
     play: [['path', { d: 'M8 5.5l11 6.5-11 6.5z' }]],
     saved: [['path', { d: 'M7 4h10v16l-5-3.6L7 20z', class: 'fill' }]],
   };
+  const haptic = (kind) => {
+    try {
+      const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.gooddose;
+      if (h) h.postMessage({ haptic: kind });
+      else if (kind !== 'selection' && navigator.vibrate) navigator.vibrate(10);
+    } catch {}
+  };
 
   // ---------- date ----------
   const pad = (n) => String(n).padStart(2, '0');
@@ -87,8 +110,21 @@
       },
       day: { date: '', count: 0, counted: [], colors: [], done: false },
       streak: { n: 0, last: '' },
+      pref: { ch: {}, tp: {} },
+      wow: [],
+      tab: 'all',
     };
   }
+  const cleanPrefMap = (m) => {
+    const out = {};
+    if (m && typeof m === 'object') {
+      for (const k in m) {
+        const x = m[k];
+        if (x && Number.isFinite(x.v) && Number.isFinite(x.t)) out[k] = { v: Math.max(-PREF_MAX, Math.min(PREF_MAX, x.v)), t: x.t };
+      }
+    }
+    return out;
+  };
   function load() {
     const d = defaults();
     try {
@@ -110,6 +146,9 @@
         },
         day: { ...d.day, ...(raw.day || {}) },
         streak: { ...d.streak, ...(raw.streak || {}) },
+        pref: { ch: cleanPrefMap(raw.pref && raw.pref.ch), tp: cleanPrefMap(raw.pref && raw.pref.tp) },
+        wow: Array.isArray(raw.wow) ? raw.wow.filter((x) => typeof x === 'string').slice(-500) : [],
+        tab: TAB_IDS.includes(raw.tab) ? raw.tab : 'all',
       };
     } catch {
       return d;
@@ -221,13 +260,56 @@
   let feedStatus = 'loading'; // loading | ok | empty | offline
   let channels = null;
 
+  let feedCache = null;
+  // "calore": visualizzazioni per ora (log), diviso la mediana dello stesso canale,
+  // con un po' di peso al rapporto likes/views. Senza views: 1 (neutro).
+  function heatOf(views, likes, published, now) {
+    const ageH = Math.max(1, (now - (Date.parse(published) || now)) / 3600e3);
+    return { h: Math.log10(1 + views / ageH), like: Number.isFinite(likes) && views > 0 ? likes / views : null };
+  }
   function feedItems() {
+    if (feedCache) return feedCache;
+    const now = Date.now();
     const out = [];
     for (const x of feed.items || []) {
       const it = cleanItem({ ...x, src: 'yt' });
-      if (it) out.push(it);
+      if (!it) continue;
+      const views = Number(x.views);
+      if (Number.isFinite(views) && views >= 0) Object.assign(it, heatOf(views, Number(x.likes), it.published, now));
+      out.push(it);
     }
+    const byCh = new Map();
+    for (const it of out) if (it.h != null) (byCh.get(it.channelId) || byCh.set(it.channelId, []).get(it.channelId)).push(it.h);
+    const median = (a) => {
+      const b = [...a].sort((x, y) => x - y);
+      const m = b.length >> 1;
+      return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2;
+    };
+    const med = new Map([...byCh].map(([k, v]) => [k, median(v)]));
+    for (const it of out) {
+      if (it.h == null) { it.heat = 1; continue; }
+      let heat = (it.h + 0.15) / ((med.get(it.channelId) || 0) + 0.15);
+      if (it.like != null) heat *= 0.85 + Math.min(0.35, it.like * 7);
+      it.heat = Math.max(0.25, Math.min(4, heat));
+    }
+    feedCache = out;
     return out;
+  }
+  function prefOf(kind, id, now = Date.now()) {
+    const x = state.pref[kind][id];
+    return x ? x.v * Math.exp(-(now - x.t) / PREF_TAU_MS) : 0;
+  }
+  function addPref(kind, id, delta) {
+    if (!id) return;
+    const now = Date.now();
+    const v = Math.max(-PREF_MAX, Math.min(PREF_MAX, prefOf(kind, id, now) + delta));
+    state.pref[kind][id] = { v: Math.round(v * 1000) / 1000, t: now };
+  }
+  function learn(it, what) {
+    if (!it || it.special || it.link) return;
+    addPref('ch', it.channelId, PREF[what].ch);
+    addPref('tp', it.topic, PREF[what].tp);
+    persist();
   }
   function score(it, now) {
     const s = state.settings;
@@ -235,7 +317,8 @@
     const fresh = Math.pow(0.5, age / 48) + 0.05;
     const tw = s.weights[it.topic] ?? 1;
     const cw = it.channelId ? s.channelW[it.channelId] ?? 1 : 1;
-    return fresh * tw * cw;
+    const learned = Math.exp(prefOf('ch', it.channelId, now) + prefOf('tp', it.topic, now));
+    return (it.heat || 1) * fresh * tw * cw * learned;
   }
   // mai più di 2 dello stesso canale di fila, temi alternati quando si può
   function diversify(list) {
@@ -255,9 +338,9 @@
     }
     return out;
   }
-  function buildList(exclude) {
+  function buildList(exclude, tab = curTab) {
     const s = state.settings;
-    const on = (t) => s.topics[t] !== false;
+    const on = (t) => tab === 'all' || t === tab;
     const links = state.links.filter((l) => on(l.topic)).map(linkToItem).filter((it) => !exclude.has(it.key));
     const linkKeys = new Set(links.map((l) => l.key));
     let items = feedItems().filter((it) => on(it.topic) && !s.channelOff[it.channelId]);
@@ -292,6 +375,12 @@
   let paused = false;
   let activeMs = 0;
   let counted = false;
+  let activeAt = 0; // quando la slide attiva è diventata attiva
+  let reacted = false; // Wow/Noia sulla slide attiva: niente segnali automatici
+  let watchedSignal = false;
+  let goalShown = false;
+  let curTab = state.tab;
+  const tabMemo = new Map(); // tema -> { queue, active }
 
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -310,6 +399,7 @@
   }
   function setQueue(list, start = 0) {
     detachPlayer();
+    dropNext();
     for (const s of shells) io.unobserve(s);
     mounted.clear();
     queue = list;
@@ -329,6 +419,7 @@
     renumber(i);
     if (active >= i) active++;
     refreshMounted();
+    schedulePreload();
   }
   function replaceTail(list) {
     // tiene tutto fino alla slide attiva, sostituisce il resto
@@ -346,6 +437,7 @@
       stage.append(s);
     }
     refreshMounted();
+    schedulePreload();
   }
   function refreshMounted() {
     const lo = active - WINDOW;
@@ -488,11 +580,11 @@
         loading: '',
         empty: 'Il feed si sta preparando.',
         offline: 'Nessuna connessione.',
-        none: 'Nessun video con questi filtri.',
+        none: 'Niente qui, per ora.',
       }[it.special];
       c.append(el('p', 'msg', msg));
       if (it.special !== 'loading') {
-        const b = el('button', 'pill', it.special === 'none' ? 'Mostra tutti i temi' : 'Riprova');
+        const b = el('button', 'pill', it.special === 'none' ? 'Vai a Tutti' : 'Riprova');
         b.type = 'button';
         b.addEventListener('click', it.special === 'none' ? allTopics : () => loadFeed(true));
         c.append(b);
@@ -506,20 +598,32 @@
 
   function setActive(i) {
     if (i === active || i == null || i < 0 || i >= queue.length) return;
+    const prev = active >= 0 ? cur() : null;
+    // saltata entro 2 s andando avanti: segnale negativo leggero
+    if (prev && i > active && !reacted && mode === 'feed' && performance.now() - activeAt < SKIP_MS) learn(prev, 'skipped');
     detachPlayer();
     detachEmbed();
+    const wasActive = active;
     active = i;
     paused = false;
     activeMs = 0;
     counted = false;
+    reacted = false;
+    watchedSignal = false;
+    activeAt = performance.now();
     refreshMounted();
     const it = cur();
     const c = curContent();
-    if (it.special === 'goal' && c) confetti(c.querySelector('canvas'));
+    if (wasActive >= 0) haptic('selection');
+    if (it.special === 'goal') {
+      goalShown = true;
+      if (c) confetti(c.querySelector('canvas'));
+    }
     if (!it.special) {
       if (it.src === 'yt' && !blocked.has(it.key)) attachPlayer();
       if (it.src === 'ig' || it.src === 'tt') attachEmbed();
     }
+    schedulePreload();
     syncSide();
     wake();
   }
@@ -529,17 +633,21 @@
     stage.scrollTo({ top: t * stage.clientHeight, behavior: reduced.matches ? 'auto' : 'smooth' });
   }
 
-  // ---------- player YouTube (uno solo vivo) ----------
-  // Tre strade: 1) IFrame Player API (gesti dell'app sopra il video);
-  // 2) "iframe semplice" se l'API non arriva (es. scudi di Brave): il player di YouTube
-  //    si tocca direttamente, si scorre dalle fasce sopra e sotto;
+  // ---------- player YouTube: pool di 2 (attivo + successivo pronto) ----------
+  // Tre strade: 1) IFrame Player API (gesti dell'app sopra il video), con il player
+  //    della clip successiva già creato, muto e fermo sul primo fotogramma;
+  // 2) "iframe semplice" se l'API non arriva (es. scudi di Brave): un solo iframe,
+  //    il player di YouTube si tocca direttamente, si scorre dalle fasce sopra e sotto;
   // 3) "Apri su YouTube" solo per gli errori veri 100/101/150.
-  let player = null;
+  let player = null; // player della slide attiva
   let playerKey = '';
   let playerReady = false;
+  let slot = null; // slot attivo { p, key, role, ready, host }
+  let nextSlot = null; // slot precaricato
   let playTimer = 0;
   let stuckTimer = 0;
   let apiTimer = 0;
+  let preloadTimer = 0;
   let ytState = 'idle'; // idle | loading | ready | error (= iframe semplice)
 
   function loadYT() {
@@ -551,6 +659,7 @@
       clearTimeout(apiTimer);
       const it = cur();
       if (it && it.src === 'yt' && !player && !blocked.has(it.key)) attachPlayer();
+      schedulePreload();
     };
     const s = document.createElement('script');
     s.src = 'https://www.youtube.com/iframe_api';
@@ -565,8 +674,77 @@
     if (ytState === 'ready' || ytState === 'error') return;
     ytState = 'error';
     clearTimeout(apiTimer);
+    dropNext();
     const it = cur();
     if (it && it.src === 'yt' && !blocked.has(it.key)) attachPlayer();
+  }
+
+  // crea un player in un host; gli eventi vanno allo slot, che può passare da "next" ad "active"
+  function makeSlot(host, it, role) {
+    const div = document.createElement('div');
+    host.replaceChildren(div);
+    const sl = { p: null, key: it.key, id: it.id, role, ready: false, host, primed: false };
+    sl.p = new window.YT.Player(div, {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: it.id,
+      width: '100%',
+      height: '100%',
+      playerVars: {
+        autoplay: role === 'active' ? 1 : 0,
+        mute: role === 'active' && audioOn ? 0 : 1,
+        controls: 0, playsinline: 1, rel: 0, modestbranding: 1,
+        loop: 1, playlist: it.id, iv_load_policy: 3, fs: 0, disablekb: 1, cc_load_policy: 0,
+        origin: location.origin,
+      },
+      events: {
+        onReady: (e) => {
+          sl.ready = true;
+          if (sl.role === 'active') onActiveReady(sl, e.target);
+          else {
+            // precarico: muto, parte e si ferma subito sul primo fotogramma
+            try { e.target.mute(); e.target.playVideo(); } catch {}
+          }
+        },
+        onStateChange: (e) => {
+          if (sl.role === 'next') {
+            if (e.data === 1 && !sl.primed) {
+              sl.primed = true;
+              try { e.target.pauseVideo(); e.target.seekTo(0, true); } catch {}
+            }
+            return;
+          }
+          if (slot !== sl) return;
+          const cc = curContent();
+          if (e.data === 1) {
+            clearTimeout(playTimer);
+            if (cc) cc.classList.add('playing'), cc.classList.remove('needs-play');
+          } else if (e.data === 0) {
+            if (!watchedSignal) { watchedSignal = true; if (!reacted) learn(cur(), 'watched'); }
+            try { e.target.seekTo(0); e.target.playVideo(); } catch {}
+          }
+        },
+        onError: (e) => {
+          const permanent = e.data === 100 || e.data === 101 || e.data === 150;
+          if (sl.role === 'next') {
+            if (permanent) blocked.add(sl.key);
+            if (nextSlot === sl) dropNext();
+            return;
+          }
+          if (slot !== sl) return;
+          if (permanent) failActive(sl.key);
+          else fallbackToSimple(sl.key);
+        },
+      },
+    });
+    return sl;
+  }
+  function onActiveReady(sl, p) {
+    if (slot !== sl) return;
+    playerReady = true;
+    try {
+      if (audioOn) { p.unMute(); p.setVolume(100); } else p.mute();
+      if (!paused) p.playVideo();
+    } catch {}
   }
 
   function attachPlayer() {
@@ -580,51 +758,25 @@
     const host = c.querySelector('.player-host');
     if (!host) return;
     const key = it.key;
-    const div = document.createElement('div');
-    host.replaceChildren(div);
-    playerKey = key;
-    playerReady = false;
-    try {
-      player = new window.YT.Player(div, {
-        host: 'https://www.youtube-nocookie.com',
-        videoId: it.id,
-        width: '100%',
-        height: '100%',
-        playerVars: {
-          autoplay: 1, mute: audioOn ? 0 : 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1,
-          loop: 1, playlist: it.id, iv_load_policy: 3, fs: 0, disablekb: 1, cc_load_policy: 0,
-          origin: location.origin,
-        },
-        events: {
-          onReady: (e) => {
-            if (playerKey !== key) return;
-            playerReady = true;
-            try {
-              if (audioOn) { e.target.unMute(); e.target.setVolume(100); } else e.target.mute();
-              if (!paused) e.target.playVideo();
-            } catch {}
-          },
-          onStateChange: (e) => {
-            if (playerKey !== key) return;
-            const cc = curContent();
-            if (e.data === 1) {
-              clearTimeout(playTimer);
-              if (cc) cc.classList.add('playing'), cc.classList.remove('needs-play');
-            } else if (e.data === 0) {
-              try { e.target.seekTo(0); e.target.playVideo(); } catch {}
-            }
-          },
-          onError: (e) => {
-            if (playerKey !== key) return;
-            if (e.data === 100 || e.data === 101 || e.data === 150) failActive(key);
-            else fallbackToSimple(key);
-          },
-        },
-      });
-    } catch {
-      fallbackToSimple(key);
-      return;
+    let sl;
+    if (nextSlot && nextSlot.key === key && nextSlot.host === host && host.isConnected) {
+      // il player era già pronto: parte all'istante
+      sl = nextSlot;
+      nextSlot = null;
+      sl.role = 'active';
+    } else {
+      try {
+        sl = makeSlot(host, it, 'active');
+      } catch {
+        fallbackToSimple(key);
+        return;
+      }
     }
+    slot = sl;
+    player = sl.p;
+    playerKey = key;
+    playerReady = sl.ready;
+    if (sl.ready) onActiveReady(sl, sl.p);
     // autoplay bloccato: dopo 3 s senza PLAYING compare il Play dell'app
     playTimer = setTimeout(() => {
       const cc = curContent();
@@ -635,6 +787,31 @@
       if (playerKey === key && !playerReady) fallbackToSimple(key);
     }, STUCK_MS);
   }
+
+  // precarica il player della clip successiva (mai più di 2 iframe YouTube)
+  function schedulePreload() {
+    clearTimeout(preloadTimer);
+    preloadTimer = setTimeout(preloadNext, PRELOAD_MS);
+  }
+  function preloadNext() {
+    const it = queue[active + 1];
+    const ok = ytState === 'ready' && window.YT && window.YT.Player &&
+      it && !it.special && it.src === 'yt' && !blocked.has(it.key);
+    const c = ok && shells[active + 1] && shells[active + 1].firstChild;
+    const host = c && c._key === it.key && c.querySelector('.player-host');
+    if (!host) return dropNext();
+    if (nextSlot && nextSlot.key === it.key && nextSlot.host === host && host.isConnected) return;
+    dropNext();
+    try { nextSlot = makeSlot(host, it, 'next'); } catch { nextSlot = null; }
+  }
+  function dropNext() {
+    clearTimeout(preloadTimer);
+    if (!nextSlot) return;
+    try { nextSlot.p.destroy(); } catch {}
+    if (nextSlot.host) nextSlot.host.replaceChildren();
+    nextSlot = null;
+  }
+
   function fallbackToSimple(key) {
     const it = cur();
     if (!it || it.key !== key) return;
@@ -645,6 +822,7 @@
   function attachSimple(c, it) {
     const host = c.querySelector('.player-host');
     if (!host) return;
+    dropNext(); // in modalità semplice un solo iframe
     const f = document.createElement('iframe');
     const q = new URLSearchParams({
       autoplay: '1', mute: IN_APP ? '0' : '1', playsinline: '1', controls: '1', rel: '0',
@@ -666,11 +844,12 @@
       try { player.destroy(); } catch {}
     }
     player = null;
+    slot = null;
     playerKey = '';
     playerReady = false;
     const c = curContent();
     if (c) {
-      c.classList.remove('playing', 'paused', 'needs-play', 'simple');
+      c.classList.remove('playing', 'paused', 'needs-play', 'simple', 'fly');
       const host = c.querySelector('.player-host');
       if (host) host.replaceChildren();
     }
@@ -863,6 +1042,17 @@
       activeMs += 250;
       if (activeMs >= COUNT_MS) countActive();
     }
+    // guardata oltre l'80%: segnale positivo leggero
+    if (player && playerReady && !watchedSignal && mode === 'feed') {
+      try {
+        const d = player.getDuration();
+        const t = player.getCurrentTime();
+        if (d > 0 && t / d >= 0.8) {
+          watchedSignal = true;
+          if (!reacted) learn(cur(), 'watched');
+        }
+      } catch {}
+    }
     if (Date.now() > idleAt && c && c.classList.contains('playing') && !anyOverlay()) document.body.classList.add('idle');
   }, 250);
   document.addEventListener('visibilitychange', () => {
@@ -876,10 +1066,12 @@
     if (vis) { rollDay(); renderDose(); }
   });
 
-  // ---------- icone laterali ----------
+  // ---------- reazioni a un tocco (Wow, Noia, Salva) ----------
   const btnSave = $('btn-save');
-  const btnLess = $('btn-less');
+  const btnWow = $('btn-wow');
+  const btnBore = $('btn-bore');
   const isSaved = (key) => state.saved.some((s) => s.key === key);
+  const isWow = (key) => state.wow.includes(key);
   function syncSide() {
     const it = cur();
     const show = it && !it.special;
@@ -889,9 +1081,14 @@
     btnSave.setAttribute('aria-pressed', String(on));
     btnSave.setAttribute('aria-label', on ? 'Togli dai salvati' : 'Salva');
     btnSave.classList.toggle('on', on);
-    btnLess.hidden = mode === 'saved' && !it.link;
-    btnLess.classList.toggle('is-link', !!it.link);
-    btnLess.setAttribute('aria-label', it.link ? 'Elimina il link' : 'Meno così');
+    const w = isWow(it.key);
+    btnWow.setAttribute('aria-pressed', String(w));
+    btnWow.classList.toggle('on', w);
+    btnWow.style.setProperty('--t', `var(--${it.topic})`);
+    btnWow.hidden = !!it.link;
+    btnBore.hidden = mode === 'saved' && !it.link;
+    btnBore.classList.toggle('is-link', !!it.link);
+    btnBore.setAttribute('aria-label', it.link ? 'Elimina il link' : 'Noia');
   }
   function snapshot(it) {
     const { key, src, id, kind, ig, title, channel, channelId, topic, published, url, link } = it;
@@ -906,14 +1103,34 @@
     else {
       state.saved.unshift(snapshot(it));
       flash(ICON.saved, 'save');
+      haptic('light');
     }
     persist();
     syncSide();
   }
   btnSave.addEventListener('click', () => save(false));
-  btnLess.addEventListener('click', () => {
+
+  btnWow.addEventListener('click', (e) => {
+    const it = cur();
+    if (!it || it.special || it.link) return;
+    const r = btnWow.getBoundingClientRect();
+    const x = e.clientX || r.left + r.width / 2;
+    const y = e.clientY || r.top + r.height / 2;
+    burst(x, y, it.topic);
+    haptic('light');
+    if (isWow(it.key)) return; // già acceso: solo festa, nessun doppio conteggio
+    state.wow.push(it.key);
+    if (state.wow.length > 500) state.wow.shift();
+    reacted = true;
+    learn(it, 'wow');
+    syncSide();
+    rebuildTail(); // le clip non viste si riordinano subito
+  });
+
+  btnBore.addEventListener('click', () => {
     const it = cur();
     if (!it || it.special) return;
+    haptic('soft');
     if (it.link) {
       state.links = state.links.filter((l) => l.key !== it.key);
       persist();
@@ -921,44 +1138,81 @@
       const c = curContent();
       if (c) c.classList.add('gone');
       toast('Link eliminato');
-    } else if (it.channelId) {
-      const w = state.settings.channelW;
-      w[it.channelId] = Math.max(0.1, (w[it.channelId] ?? 1) * 0.5);
-      persist();
-      // nel resto della sessione niente più da questo canale
-      const rest = queue.slice(active + 2).filter((q) => q.channelId !== it.channelId);
-      const keepNext = queue[active + 1] && queue[active + 1].channelId !== it.channelId ? [queue[active + 1]] : [];
-      replaceTail([...keepNext, ...rest]);
+      go(1);
+      return;
     }
-    go(1);
+    reacted = true;
+    learn(it, 'bore');
+    rebuildTail();
+    // la clip vola via verso l'alto e parte subito la successiva
+    const c = curContent();
+    if (c && !reduced.matches) c.classList.add('fly');
+    setTimeout(() => jump(1), reduced.matches ? 0 : 140);
   });
+  function jump(d) {
+    const t = active + d;
+    if (t < 0 || t >= queue.length) return;
+    stage.scrollTo({ top: t * stage.clientHeight, behavior: 'auto' });
+  }
 
-  // ---------- filtro temi ----------
+  // esplosione di particelle nel colore del tema (≤ 600 ms)
+  const fx = $('fx');
+  function burst(x, y, topic) {
+    if (reduced.matches) return;
+    const app = $('app').getBoundingClientRect();
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    fx.width = app.width * dpr;
+    fx.height = app.height * dpr;
+    const ctx = fx.getContext('2d');
+    const css = getComputedStyle(document.documentElement);
+    const col = css.getPropertyValue(`--${topic}`).trim() || '#fff';
+    const ox = (x - app.left) * dpr, oy = (y - app.top) * dpr;
+    const ps = Array.from({ length: 46 }, () => {
+      const a = Math.random() * Math.PI * 2;
+      const v = (Math.random() * 7 + 3) * dpr;
+      return { x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: (Math.random() * 2.6 + 1.4) * dpr, w: Math.random() < 0.25 };
+    });
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = (t - t0) / 560;
+      ctx.clearRect(0, 0, fx.width, fx.height);
+      if (k >= 1) return;
+      for (const p of ps) {
+        p.vx *= 0.92; p.vy = p.vy * 0.92 + 0.12 * dpr;
+        p.x += p.vx; p.y += p.vy;
+        ctx.globalAlpha = 1 - k;
+        ctx.fillStyle = p.w ? '#fff' : col;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * (1 - k * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // ---------- canali per tema: scorrimento laterale ----------
   const topicsEl = $('topics');
   const btnTopics = $('btn-topics');
+  const tabName = (id) => (TABS.find((t) => t.id === id) || TABS[0]).name;
   function renderTopics() {
     topicsEl.replaceChildren(
-      ...TOPICS.map((t) => {
+      ...TABS.map((t) => {
         const b = el('button', 'tdot');
         b.type = 'button';
-        const on = state.settings.topics[t.id] !== false;
-        b.setAttribute('aria-pressed', String(on));
+        b.setAttribute('aria-pressed', String(curTab === t.id));
         b.setAttribute('aria-label', t.name);
-        b.style.setProperty('--t', `var(--${t.id})`);
+        b.style.setProperty('--t', t.id === 'all' ? '#fff' : `var(--${t.id})`);
         b.append(el('i'), el('span', '', t.name));
         b.addEventListener('click', () => {
-          const s = state.settings.topics;
-          const onNow = s[t.id] !== false;
-          if (onNow && TOPIC_IDS.filter((x) => s[x] !== false).length === 1) return; // almeno uno acceso
-          s[t.id] = !onNow;
-          persist();
-          renderTopics();
-          rebuildTail();
+          toggleTopics(false);
+          switchTab(t.id);
         });
         return b;
       })
     );
-    [...btnTopics.querySelectorAll('i')].forEach((d, k) => d.classList.toggle('off', state.settings.topics[TOPIC_IDS[k]] === false));
+    [...btnTopics.querySelectorAll('i')].forEach((d, k) => d.classList.toggle('off', curTab !== 'all' && curTab !== TOPIC_IDS[k]));
+    btnTopics.setAttribute('aria-label', `Tema: ${tabName(curTab)}`);
   }
   function toggleTopics(open) {
     const o = open ?? topicsEl.hidden;
@@ -971,12 +1225,93 @@
     if (!topicsEl.hidden && !topicsEl.contains(e.target) && !btnTopics.contains(e.target)) toggleTopics(false);
   });
   function allTopics() {
-    TOPIC_IDS.forEach((t) => { state.settings.topics[t] = true; });
-    state.settings.channelOff = {};
-    persist();
-    renderTopics();
-    rebuildTail(true);
+    switchTab('all');
   }
+
+  const tabFlash = $('tabflash');
+  let tabFlashT = 0;
+  function flashTab(id) {
+    tabFlash.textContent = tabName(id);
+    tabFlash.style.setProperty('--t', id === 'all' ? '#fff' : `var(--${id})`);
+    tabFlash.classList.remove('show');
+    void tabFlash.offsetWidth;
+    tabFlash.classList.add('show');
+    clearTimeout(tabFlashT);
+    tabFlashT = setTimeout(() => tabFlash.classList.remove('show'), 650);
+  }
+  let switching = false;
+  function switchTab(to) {
+    if (mode !== 'feed' || document.body.dataset.view !== 'feed' || switching) return;
+    const n = TAB_IDS.length;
+    const from = TAB_IDS.indexOf(curTab);
+    const target = typeof to === 'number' ? TAB_IDS[(from + to + n) % n] : to;
+    if (!TAB_IDS.includes(target) || target === curTab) { snapBack(); return; }
+    const dir = typeof to === 'number' ? Math.sign(to) : TAB_IDS.indexOf(target) > from ? 1 : -1;
+    tabMemo.set(curTab, { queue, active });
+    const swap = () => {
+      curTab = target;
+      state.tab = target;
+      persist();
+      const m = tabMemo.get(target);
+      if (m && m.queue.length) setQueue(m.queue, m.active);
+      else startFeed(buildList(new Set()));
+      renderTopics();
+      flashTab(target);
+      haptic('selection');
+    };
+    if (reduced.matches) {
+      stage.style.transform = '';
+      swap();
+      return;
+    }
+    switching = true;
+    stage.style.transition = 'transform 90ms ease-in';
+    stage.style.transform = `translateX(${dir > 0 ? -100 : 100}%)`;
+    setTimeout(() => {
+      swap();
+      stage.style.transition = 'none';
+      stage.style.transform = `translateX(${dir > 0 ? 100 : -100}%)`;
+      void stage.offsetWidth;
+      stage.style.transition = 'transform 110ms ease-out';
+      stage.style.transform = '';
+      setTimeout(() => { stage.style.transition = ''; switching = false; }, 120);
+    }, 90);
+  }
+  function snapBack() {
+    stage.style.transition = 'transform 140ms ease-out';
+    stage.style.transform = '';
+    setTimeout(() => { stage.style.transition = ''; }, 150);
+  }
+  // gesto orizzontale: la direzione si decide nei primi ~12 px; se è verticale scorre il feed
+  let sw = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || mode !== 'feed' || switching) return;
+    sw = { x: e.clientX, y: e.clientY, t: performance.now(), dir: null, id: e.pointerId };
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!sw || e.pointerId !== sw.id) return;
+    const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (!sw.dir) {
+      if (Math.hypot(dx, dy) < SWIPE_DECIDE) return;
+      sw.dir = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v';
+      if (sw.dir === 'v') { sw = null; return; }
+    }
+    stage.style.transition = 'none';
+    stage.style.transform = `translateX(${dx * 0.45}px)`;
+  });
+  stage.addEventListener('pointerup', (e) => {
+    const g = sw;
+    sw = null;
+    if (!g || g.dir !== 'h' || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x;
+    const v = Math.abs(dx) / Math.max(1, performance.now() - g.t);
+    if (Math.abs(dx) > SWIPE_MIN || (Math.abs(dx) > 25 && v > 0.5)) switchTab(dx < 0 ? 1 : -1);
+    else snapBack();
+  });
+  stage.addEventListener('pointercancel', () => {
+    if (sw && sw.dir === 'h') snapBack();
+    sw = null;
+  });
 
   // ricostruisce la coda dopo la slide attiva (filtri, impostazioni, feed nuovo)
   function rebuildTail(fromStart) {
@@ -988,7 +1323,7 @@
       return;
     }
     const tail = [...list];
-    if (state.day.done && !head.some((q) => q.special === 'goal')) tail.unshift(special('goal'));
+    if (state.day.done && !goalShown && !head.some((q) => q.special === 'goal')) tail.unshift(special('goal'));
     replaceTail(tail.length ? [...tail, special('end')] : [special('end')]);
   }
   function startFeed(list) {
@@ -999,7 +1334,7 @@
       q = [special(feedStatus === 'offline' ? 'offline' : anyFeed ? 'none' : 'empty')];
     } else {
       q = [...list, special('end')];
-      if (state.day.done) q.unshift(special('goal'));
+      if (state.day.done && !goalShown) q.unshift(special('goal'));
     }
     setQueue(q, 0);
   }
@@ -1009,6 +1344,8 @@
   function acceptFeed(data) {
     if (!data || !Array.isArray(data.items)) return false;
     feed = { generated: typeof data.generated === 'string' ? data.generated : null, items: data.items };
+    feedCache = null;
+    tabMemo.clear();
     return true;
   }
   async function loadFeed(retry) {
@@ -1101,6 +1438,7 @@
   }
   function openGrid() {
     detachPlayer();
+    dropNext();
     detachEmbed();
     renderSaved();
     setView('grid');
@@ -1347,6 +1685,9 @@
     hideSheet();
     mode = 'feed';
     feedMemo = null;
+    tabMemo.clear();
+    curTab = 'all';
+    goalShown = false;
     setView('feed');
     renderDose();
     renderTopics();
@@ -1421,6 +1762,8 @@
     const k = e.key;
     if (k === 'ArrowDown' || k === 'PageDown' || k === 'j') { e.preventDefault(); go(1); }
     else if (k === 'ArrowUp' || k === 'PageUp' || k === 'k') { e.preventDefault(); go(-1); }
+    else if (k === 'ArrowRight' || k === 'l') { e.preventDefault(); switchTab(1); }
+    else if (k === 'ArrowLeft' || k === 'h') { e.preventDefault(); switchTab(-1); }
     else if (k === ' ' && !e.target.closest('button, a')) { e.preventDefault(); togglePause(); }
     else if (k === 'm') toggleAudio();
     else if (k === 's') save(false);
@@ -1438,6 +1781,15 @@
     renderLinkList();
     onLinkInput();
     showSheet('sheet-link', null);
+  }
+
+  // ---------- aggancio per i test automatici (solo con ?debug=1) ----------
+  if (/[?&]debug=1\b/.test(location.search)) {
+    window.__gd = {
+      queue: () => queue.map((q) => ({ key: q.key, ch: q.channelId || '', topic: q.topic || '', special: q.special || '', heat: q.heat || 1 })),
+      active: () => active,
+      tab: () => curTab,
+    };
   }
 
   // ---------- avvio ----------

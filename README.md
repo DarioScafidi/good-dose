@@ -36,20 +36,13 @@ Tutti i percorsi sono relativi: il sito funziona sia su `utente.github.io` sia s
 
 ## App iPhone (TestFlight)
 
-In `ios/` c'è un'app nativa minima (una WKWebView a tutto schermo) che apre il sito: i video partono da soli con l'audio, anche con l'interruttore silenzioso. Gli aggiornamenti del sito arrivano senza rifare l'app. Il progetto Xcode si genera con XcodeGen da `ios/project.yml`; build e invio a TestFlight li fa GitHub Actions su un Mac in cloud.
+In `ios/` c'è un'app nativa minima (una WKWebView a tutto schermo) che apre il sito: i video partono da soli con l'audio e gli aggiornamenti del sito arrivano senza rifare l'app. Il progetto Xcode lo genera XcodeGen da `ios/project.yml`.
 
-Serve, una volta sola:
-
-1. Account Apple Developer (a pagamento) con gli accordi accettati in App Store Connect.
-2. Su App Store Connect → App → "+" → Nuova app: iOS, nome "Good Dose", bundle ID `com.darioscafidi.gooddose` (se non compare nell'elenco, registralo prima in developer.apple.com → Identifiers).
-3. App Store Connect → Utenti e accessi → Integrazioni → Chiavi API del team: genera una chiave con ruolo **Admin** (con ruoli inferiori la firma automatica in cloud fallisce) e scarica il file `.p8` (si scarica una sola volta).
-4. Nel repo, Settings → Secrets and variables → Actions, crea i segreti:
-   - `ASC_KEY_ID`: ID della chiave
-   - `ASC_ISSUER_ID`: Issuer ID (in cima alla pagina delle chiavi)
-   - `ASC_KEY_P8`: tutto il contenuto del file `.p8`, righe BEGIN/END comprese
-   - `APPLE_TEAM_ID`: Team ID (developer.apple.com → Account → Membership)
-
-Per fare una build: Actions → "iOS TestFlight" → Run workflow. Dopo l'invio Apple elabora la build per qualche minuto, poi compare in TestFlight; il numero di build è il numero della run. Le build TestFlight scadono dopo 90 giorni: basta lanciarne una nuova.
+- La build passa dal demone di build remote sul Mac (quello di NextSportHub): una richiesta JSON con `"repo": "~/Documents/GitHub/good-dose"` esegue `scripts/remote-build/run-one.sh`.
+- Lane: `prepara` (gemme, XcodeGen, registra il bundle id), `registra`, `check`, `beta` (→ TestFlight), `upload`, `sblocca`.
+- Chiave API e team non stanno nel repo (è pubblico): si usano `fastlane/.env` locale o, se manca, quelli di Create sul Mac.
+- L'app va creata una volta a mano su App Store Connect (App → "+" → Nuova app, bundle ID `com.darioscafidi.gooddose`).
+- Le build TestFlight scadono dopo 90 giorni: basta lanciare di nuovo `beta`.
 
 ## Gesti
 

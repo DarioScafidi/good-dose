@@ -53,6 +53,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
   overscroll-behavior: contain;
   scrollbar-width: none;
   outline: none;
+  touch-action: pan-y;
 }
 .stage::-webkit-scrollbar { display: none; }
 .slide {
@@ -90,6 +91,39 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .frame .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .frame .player-host { position: absolute; inset: 0; }
 .player-host iframe { width: 100%; height: 100%; border: 0; pointer-events: none; display: block; }
+/* il player resta invisibile finché non suona: si vede la copertina, mai uno schermo nero
+   (vale anche per il player precaricato della clip successiva) */
+.player-host { opacity: 0; transition: opacity 0.12s; }
+.playing .player-host { opacity: 1; }
+
+/* Noia: la clip vola via verso l'alto */
+.content.fly { transform: translateY(-38%) scale(0.96); opacity: 0; transition: transform 0.14s ease-in, opacity 0.14s ease-in; }
+
+.fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 13; pointer-events: none; }
+.tabflash {
+  position: absolute;
+  z-index: 14;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: var(--round);
+  font-size: clamp(44px, 15vw, 84px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--t, #fff);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  opacity: 0;
+}
+.tabflash.show { animation: tabflash 0.6s ease-out forwards; }
+@keyframes tabflash {
+  0% { opacity: 0; transform: translateY(-50%) scale(0.86); }
+  18% { opacity: 1; transform: translateY(-50%) scale(1.04); }
+  60% { opacity: 1; transform: translateY(-50%) scale(1); }
+  100% { opacity: 0; transform: translateY(-50%) scale(1); }
+}
 .playing .cover { opacity: 0; }
 .failed .player-host { display: none; }
 
@@ -253,8 +287,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .icon.big { width: 52px; height: 52px; }
 .icon.big svg { width: 28px; height: 28px; }
 #btn-save.on svg { fill: var(--accent); stroke: var(--accent); }
-#btn-less .trash, #btn-less.is-link .less { display: none; }
-#btn-less.is-link .trash { display: block; }
+#btn-bore .trash, #btn-bore.is-link .bore { display: none; }
+#btn-bore.is-link .trash { display: block; }
+#btn-wow.on { opacity: 1; }
+#btn-wow.on svg { fill: var(--t, var(--accent)); stroke: var(--t, var(--accent)); }
+#btn-wow:active svg, #btn-bore:active svg { transform: scale(1.18); }
+.icon svg { transition: transform 0.12s, fill 0.15s; }
 .when-saved, [data-view="grid"] .when-feed, [data-view="saved"] .when-feed { display: none; }
 [data-view="grid"] .when-saved, [data-view="saved"] .when-saved { display: block; }
 body.idle .chrome { opacity: 0.22; }
@@ -273,7 +311,7 @@ body.idle .meta { opacity: 0.6; }
   position: absolute;
   top: 48px;
   left: 50%;
-  margin-left: -149px;
+  margin-left: -178px;
   display: flex;
   padding: 4px;
   border-radius: 30px;
@@ -442,4 +480,5 @@ body.idle .meta { opacity: 0.6; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .stage { scroll-behavior: auto; }
   .flash.show { opacity: 1; }
+  .tabflash.show { opacity: 1; }
 }

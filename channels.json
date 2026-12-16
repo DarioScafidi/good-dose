@@ -92,24 +92,6 @@
       "why": "Attualità e politica spiegate in breve (The Essential)"
     },
     {
-      "id": "UCz6E3lF72mb6uoJ-mOlNo2A",
-      "name": "Sky tg24",
-      "handle": "@skytg24",
-      "topic": "politica",
-      "lang": "it",
-      "shorts": false,
-      "why": "Telegiornale all-news: politica italiana ed estera, approfondimenti"
-    },
-    {
-      "id": "UC7dCZ28JQUZYno7TSlLKNoQ",
-      "name": "ANSA",
-      "handle": "@ANSA",
-      "topic": "politica",
-      "lang": "it",
-      "shorts": true,
-      "why": "Agenzia di stampa: notizie brevi su politica, economia, esteri"
-    },
-    {
       "id": "UCRCWJCFoZUvkkWzIqzfBy6g",
       "name": "Nova Lectio",
       "handle": "@NovaLectio",
@@ -261,24 +243,6 @@
       "lang": "it",
       "shorts": false,
       "why": "Lavori parlamentari e audizioni della Camera, fonte istituzionale"
-    },
-    {
-      "id": "UCIqrK92MVWSSUqNzN1tuP5A",
-      "name": "il Giornale",
-      "handle": "@ilgiornale",
-      "topic": "politica",
-      "lang": "it",
-      "shorts": true,
-      "why": "Testata nazionale d'area centro-destra, per bilanciare le fonti"
-    },
-    {
-      "id": "UC9ePmjVRHLL8x8vq5fOKflg",
-      "name": "la Repubblica",
-      "handle": "@repubblica",
-      "topic": "politica",
-      "lang": "it",
-      "shorts": true,
-      "why": "Testata nazionale d'area centro-sinistra, per bilanciare le fonti"
     }
   ]
 }

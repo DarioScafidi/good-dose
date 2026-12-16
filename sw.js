@@ -3,7 +3,7 @@
 // così le correzioni arrivano alla prima apertura.
 // feed.json e channels.json: rete prima, cache come ripiego.
 // Nulla di YouTube (o di altri domini) passa da qui.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL_TIMEOUT_MS = 2500;
 const SHELL = `gooddose-shell-${VERSION}`;
 const DATA = 'gooddose-data';
