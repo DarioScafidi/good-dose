@@ -21,7 +21,13 @@
   const VID = /^[A-Za-z0-9_-]{11}$/;
   const CHAN = /^UC[A-Za-z0-9_-]{22}$/;
   const COUNT_MS = 3000;
-  const FAIL_MS = 6000;
+  const API_MS = 4000; // iframe_api non arrivata: iframe semplice
+  const PLAY_MS = 3000; // player pronto ma non in PLAYING: pulsante Play
+  const STUCK_MS = 8000; // player mai pronto: iframe semplice
+  const LONG_MS = 450;
+  const DOUBLE_MS = 280;
+  // contenitore iOS nativo (WKWebView): audio attivo da subito
+  const IN_APP = /GoodDoseApp/.test(navigator.userAgent);
   const WINDOW = 3;
   const MAX_SEEN = 2000;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -282,7 +288,7 @@
   let feedMemo = null; // { queue, active } mentre si guardano i salvati
   const mounted = new Set();
   const blocked = new Set(); // video non incorporabili (sessione)
-  let audioOn = false;
+  let audioOn = IN_APP;
   let paused = false;
   let activeMs = 0;
   let counted = false;
@@ -435,12 +441,27 @@
       c.append(hit);
     }
 
-    const meta = el('div', 'meta');
-    const ch = el('p', 'ch');
-    ch.append(el('i', 'dot'), el('span', '', it.channel || ''));
-    meta.append(ch);
-    if (it.title) meta.append(el('p', 'ti', it.title));
-    c.append(meta);
+    if (it.src === 'yt') {
+      // pulsante Play dell'app: compare solo se l'autoplay è bloccato
+      const pb = el('button', 'playbtn');
+      pb.type = 'button';
+      pb.setAttribute('aria-label', 'Riproduci');
+      pb.append(svg(ICON.play));
+      pb.addEventListener('click', playFromButton);
+      c.append(pb);
+    }
+
+    if (it.src === 'yt' && it.kind === 'short') {
+      // sugli Shorts canale e titolo li disegna già YouTube: resta solo il puntino del tema
+      c.append(el('i', 'dot tag'));
+    } else {
+      const meta = el('div', 'meta');
+      const ch = el('p', 'ch');
+      ch.append(el('i', 'dot'), el('span', '', it.channel || ''));
+      meta.append(ch);
+      if (it.title) meta.append(el('p', 'ti', it.title));
+      c.append(meta);
+    }
     return c;
   }
 
@@ -509,39 +530,60 @@
   }
 
   // ---------- player YouTube (uno solo vivo) ----------
+  // Tre strade: 1) IFrame Player API (gesti dell'app sopra il video);
+  // 2) "iframe semplice" se l'API non arriva (es. scudi di Brave): il player di YouTube
+  //    si tocca direttamente, si scorre dalle fasce sopra e sotto;
+  // 3) "Apri su YouTube" solo per gli errori veri 100/101/150.
   let player = null;
   let playerKey = '';
-  let failTimer = 0;
-  let ytState = 'idle'; // idle | loading | ready | error
+  let playerReady = false;
+  let playTimer = 0;
+  let stuckTimer = 0;
+  let apiTimer = 0;
+  let ytState = 'idle'; // idle | loading | ready | error (= iframe semplice)
 
   function loadYT() {
     if (ytState !== 'idle') return;
     ytState = 'loading';
     window.onYouTubeIframeAPIReady = () => {
+      if (ytState === 'error') return;
       ytState = 'ready';
+      clearTimeout(apiTimer);
       const it = cur();
       if (it && it.src === 'yt' && !player && !blocked.has(it.key)) attachPlayer();
     };
     const s = document.createElement('script');
     s.src = 'https://www.youtube.com/iframe_api';
     s.async = true;
-    s.onerror = () => { ytState = 'error'; };
+    s.onerror = toSimpleMode;
     document.head.append(s);
+    apiTimer = setTimeout(() => {
+      if (!(window.YT && window.YT.Player)) toSimpleMode();
+    }, API_MS);
+  }
+  function toSimpleMode() {
+    if (ytState === 'ready' || ytState === 'error') return;
+    ytState = 'error';
+    clearTimeout(apiTimer);
+    const it = cur();
+    if (it && it.src === 'yt' && !blocked.has(it.key)) attachPlayer();
   }
 
   function attachPlayer() {
     const it = cur();
     const c = curContent();
-    if (!c) return;
-    clearTimeout(failTimer);
-    const key = it.key;
-    failTimer = setTimeout(() => failActive(key, false), FAIL_MS);
-    if (ytState !== 'ready' || !window.YT || !window.YT.Player) return; // arriverà con onYouTubeIframeAPIReady
+    if (!c || !it || it.src !== 'yt') return;
+    clearTimeout(playTimer);
+    clearTimeout(stuckTimer);
+    if (ytState === 'error') return attachSimple(c, it);
+    if (ytState !== 'ready' || !window.YT || !window.YT.Player) return; // ci pensano onYouTubeIframeAPIReady o toSimpleMode
     const host = c.querySelector('.player-host');
     if (!host) return;
+    const key = it.key;
     const div = document.createElement('div');
     host.replaceChildren(div);
     playerKey = key;
+    playerReady = false;
     try {
       player = new window.YT.Player(div, {
         host: 'https://www.youtube-nocookie.com',
@@ -549,59 +591,111 @@
         width: '100%',
         height: '100%',
         playerVars: {
-          autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1,
+          autoplay: 1, mute: audioOn ? 0 : 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1,
           loop: 1, playlist: it.id, iv_load_policy: 3, fs: 0, disablekb: 1, cc_load_policy: 0,
           origin: location.origin,
         },
         events: {
           onReady: (e) => {
             if (playerKey !== key) return;
+            playerReady = true;
             try {
               if (audioOn) { e.target.unMute(); e.target.setVolume(100); } else e.target.mute();
-              e.target.playVideo();
+              if (!paused) e.target.playVideo();
             } catch {}
           },
           onStateChange: (e) => {
             if (playerKey !== key) return;
+            const cc = curContent();
             if (e.data === 1) {
-              clearTimeout(failTimer);
-              const cc = curContent();
-              if (cc) cc.classList.add('playing');
+              clearTimeout(playTimer);
+              if (cc) cc.classList.add('playing'), cc.classList.remove('needs-play');
             } else if (e.data === 0) {
               try { e.target.seekTo(0); e.target.playVideo(); } catch {}
             }
           },
           onError: (e) => {
             if (playerKey !== key) return;
-            failActive(key, e.data === 101 || e.data === 150 || e.data === 100);
+            if (e.data === 100 || e.data === 101 || e.data === 150) failActive(key);
+            else fallbackToSimple(key);
           },
         },
       });
     } catch {
-      failActive(key, false);
+      fallbackToSimple(key);
+      return;
     }
+    // autoplay bloccato: dopo 3 s senza PLAYING compare il Play dell'app
+    playTimer = setTimeout(() => {
+      const cc = curContent();
+      if (playerKey === key && cc && !cc.classList.contains('playing') && !paused) cc.classList.add('needs-play');
+    }, PLAY_MS);
+    // player che non diventa mai pronto: iframe semplice per questa slide
+    stuckTimer = setTimeout(() => {
+      if (playerKey === key && !playerReady) fallbackToSimple(key);
+    }, STUCK_MS);
+  }
+  function fallbackToSimple(key) {
+    const it = cur();
+    if (!it || it.key !== key) return;
+    detachPlayer();
+    const c = curContent();
+    if (c) attachSimple(c, it);
+  }
+  function attachSimple(c, it) {
+    const host = c.querySelector('.player-host');
+    if (!host) return;
+    const f = document.createElement('iframe');
+    const q = new URLSearchParams({
+      autoplay: '1', mute: IN_APP ? '0' : '1', playsinline: '1', controls: '1', rel: '0',
+      loop: '1', playlist: it.id, modestbranding: '1',
+    });
+    f.src = `https://www.youtube-nocookie.com/embed/${it.id}?${q}`;
+    f.title = 'YouTube';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.addEventListener('load', () => c.classList.add('playing'));
+    host.replaceChildren(f);
+    c.classList.add('simple');
   }
   function detachPlayer() {
-    clearTimeout(failTimer);
+    clearTimeout(playTimer);
+    clearTimeout(stuckTimer);
     if (player) {
       try { player.destroy(); } catch {}
     }
     player = null;
     playerKey = '';
+    playerReady = false;
     const c = curContent();
     if (c) {
-      c.classList.remove('playing', 'paused');
+      c.classList.remove('playing', 'paused', 'needs-play', 'simple');
       const host = c.querySelector('.player-host');
       if (host) host.replaceChildren();
     }
   }
-  function failActive(key, permanent) {
+  function failActive(key) {
     const it = cur();
     if (!it || it.key !== key) return;
-    if (permanent) blocked.add(key);
+    blocked.add(key);
     detachPlayer();
     const c = curContent();
     if (c) c.classList.add('failed');
+  }
+  // Play dell'app: tutto dentro il gesto, in modo sincrono
+  function playFromButton(e) {
+    e.stopPropagation();
+    if (!player) return;
+    audioOn = true;
+    paused = false;
+    try {
+      player.unMute();
+      player.setVolume(100);
+      player.playVideo();
+    } catch {}
+    const c = curContent();
+    if (c) c.classList.remove('needs-play', 'paused');
   }
 
   // Instagram / TikTok: iframe solo sulla slide attiva, URL costruito dall'ID
@@ -629,35 +723,35 @@
   }
 
   // ---------- gesti ----------
+  // I comandi al player partono dentro l'handler del gesto (pointerup), mai da un timer:
+  // altrimenti WebKit ignora unMute/playVideo.
   let lastTap = 0;
-  let tapTimer = 0;
   function bindGestures(hit) {
-    let x = 0, y = 0, t = 0, moved = false, longFired = false, lpTimer = 0;
+    let x = 0, y = 0, t = 0, moved = false, down = false;
     hit.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
       x = e.clientX; y = e.clientY; t = Date.now();
-      moved = false; longFired = false;
-      clearTimeout(lpTimer);
-      lpTimer = setTimeout(() => { longFired = true; togglePause(); }, 450);
+      moved = false; down = true;
     });
     hit.addEventListener('pointermove', (e) => {
-      if (!moved && Math.hypot(e.clientX - x, e.clientY - y) > 10) { moved = true; clearTimeout(lpTimer); }
+      if (down && !moved && Math.hypot(e.clientX - x, e.clientY - y) > 10) moved = true;
     });
-    const cancel = () => { moved = true; clearTimeout(lpTimer); };
-    hit.addEventListener('pointercancel', cancel);
-    hit.addEventListener('pointerleave', () => clearTimeout(lpTimer));
+    hit.addEventListener('pointercancel', () => { moved = true; down = false; });
     hit.addEventListener('pointerup', () => {
-      clearTimeout(lpTimer);
+      if (!down) return;
+      down = false;
       wake();
-      if (moved || longFired || Date.now() - t > 600) return;
+      if (moved) return;
       const now = Date.now();
-      if (now - lastTap < 280) {
-        clearTimeout(tapTimer);
+      if (now - t >= LONG_MS) { lastTap = 0; togglePause(); return; }
+      if (now - lastTap < DOUBLE_MS) {
+        // secondo tocco: ripristina l'audio com'era prima del primo e salva
         lastTap = 0;
+        toggleAudio(true);
         save(true);
       } else {
         lastTap = now;
-        tapTimer = setTimeout(toggleAudio, 280);
+        toggleAudio(false);
       }
     });
     hit.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -671,16 +765,24 @@
     clearTimeout(flashT);
     flashT = setTimeout(() => { flashEl.className = 'flash'; }, cls === 'hold' ? 100000 : 650);
   }
-  function toggleAudio() {
+  function toggleAudio(quiet) {
     const it = cur();
     if (!it || it.src !== 'yt') return;
     audioOn = !audioOn;
     if (player) {
       try {
-        if (audioOn) { player.unMute(); player.setVolume(100); if (!paused) player.playVideo(); } else player.mute();
+        if (audioOn) {
+          player.unMute();
+          player.setVolume(100);
+          if (!paused) player.playVideo();
+        } else player.mute();
       } catch {}
+      if (audioOn && !paused) {
+        const c = curContent();
+        if (c) c.classList.remove('needs-play');
+      }
     }
-    flash(audioOn ? ICON.soundOn : ICON.soundOff);
+    if (!quiet) flash(audioOn ? ICON.soundOn : ICON.soundOff);
   }
   function togglePause() {
     const it = cur();

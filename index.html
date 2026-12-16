@@ -26,14 +26,10 @@
 
     <div id="dose" class="dose" role="progressbar" aria-label="Dose di oggi" aria-valuemin="0"></div>
 
-    <div class="chrome top-left">
+    <nav class="chrome top" aria-label="Menu">
       <button id="btn-topics" class="icon topics-trigger" type="button" aria-label="Temi" aria-expanded="false" aria-controls="topics">
         <span class="mini-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       </button>
-      <div id="topics" class="topics" hidden></div>
-    </div>
-
-    <nav class="chrome top-right" aria-label="Menu">
       <button id="btn-add" class="icon" type="button" aria-label="Aggiungi un link">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       </button>
@@ -44,6 +40,7 @@
       <button id="btn-settings" class="icon" type="button" aria-label="Impostazioni">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></svg>
       </button>
+      <div id="topics" class="topics" hidden></div>
     </nav>
 
     <div class="chrome side" id="side">

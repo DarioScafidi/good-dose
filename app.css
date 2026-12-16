@@ -95,6 +95,39 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 
 .hit { position: absolute; inset: 0; z-index: 3; touch-action: pan-y; }
 
+/* iframe semplice: si tocca il player di YouTube, si scorre dalle fasce sopra e sotto */
+.simple .hit { display: none; }
+.simple .player-host iframe { pointer-events: auto; }
+.simple.is-short .player-host {
+  left: 0;
+  top: calc(var(--st) + 64px);
+  bottom: calc(var(--sb) + 64px);
+  width: 100%;
+  height: auto;
+  transform: none;
+}
+
+.playbtn {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 50%;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  border-radius: 50%;
+  display: none;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.playbtn svg { width: 36px; height: 36px; fill: #fff; stroke: #fff; margin-left: 4px; }
+.playbtn:active { transform: scale(0.94); }
+.needs-play .playbtn { display: grid; }
+.failed .playbtn, .simple .playbtn { display: none; }
+
 .fail { position: absolute; inset: 0; z-index: 4; display: none; pointer-events: none; align-items: center; justify-content: center; }
 .fail .pill { pointer-events: auto; }
 .failed .fail { display: flex; }
@@ -128,6 +161,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 }
 .ch { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; }
 .ch span { overflow: hidden; text-overflow: ellipsis; }
+.is-video .meta { top: calc(50cqh + 23.7cqw + 16px); bottom: auto; right: 16px; }
+.tag { position: absolute; z-index: 4; top: calc(var(--st) + 16px); left: 12px; width: 7px; height: 7px; pointer-events: none; }
 .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--t, var(--accent)); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
 .ti {
   margin-top: 4px;
@@ -201,9 +236,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 }
 .dose i { flex: 1; border-radius: 2px; background: rgba(255, 255, 255, 0.24); transition: background-color 0.2s; }
 .chrome { position: absolute; z-index: 10; transition: opacity 0.3s; }
-.top-left { top: calc(var(--st) + 14px); left: 4px; }
-.top-right { top: calc(var(--st) + 14px); right: 4px; display: flex; z-index: 25; }
-.side { right: 6px; bottom: calc(var(--sb) + 18px); display: flex; flex-direction: column; gap: 6px; }
+/* niente negli angoli: lì YouTube disegna il suo strato (logo, audio, menu, canale, Mi piace) */
+.top { top: calc(var(--st) + 12px); left: 50%; transform: translateX(-50%); display: flex; z-index: 25; }
+.side { right: 4px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; }
 .icon {
   width: 44px;
   height: 44px;
@@ -236,8 +271,9 @@ body.idle .meta { opacity: 0.6; }
 
 .topics {
   position: absolute;
-  top: 46px;
-  left: 4px;
+  top: 48px;
+  left: 50%;
+  margin-left: -149px;
   display: flex;
   padding: 4px;
   border-radius: 30px;
@@ -316,8 +352,8 @@ body.idle .meta { opacity: 0.6; }
   overflow-y: auto;
   padding: calc(var(--st) + 66px) 2px calc(var(--sb) + 24px);
 }
-[data-view="grid"] .dose, [data-view="grid"] .side, [data-view="grid"] .top-left,
-[data-view="saved"] .top-left { display: none; }
+[data-view="grid"] .dose, [data-view="grid"] .side,
+[data-view="grid"] #btn-topics, [data-view="saved"] #btn-topics { display: none; }
 [data-view="grid"] .chrome { opacity: 1; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
 .tile { position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px var(--line); }

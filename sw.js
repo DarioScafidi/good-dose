@@ -1,8 +1,10 @@
 // Good Dose: service worker.
-// Shell: cache con versione nel nome (stale-while-revalidate).
+// Shell: rete prima (timeout breve) con ripiego sulla cache versionata,
+// così le correzioni arrivano alla prima apertura.
 // feed.json e channels.json: rete prima, cache come ripiego.
 // Nulla di YouTube (o di altri domini) passa da qui.
-const VERSION = 'v1';
+const VERSION = 'v2';
+const SHELL_TIMEOUT_MS = 2500;
 const SHELL = `gooddose-shell-${VERSION}`;
 const DATA = 'gooddose-data';
 const SHELL_FILES = [
@@ -42,21 +44,32 @@ async function networkFirst(req, key) {
   }
 }
 
-async function shellFirst(req, event) {
+async function shellNetworkFirst(req, event) {
   const cache = await caches.open(SHELL);
-  const key = req.mode === 'navigate' ? './' : req;
-  const hit = await cache.match(key, { ignoreSearch: req.mode === 'navigate' });
-  const update = fetch(req)
-    .then((res) => {
-      if (res.ok && res.type === 'basic') cache.put(key, res.clone());
-      return res;
-    })
-    .catch(() => null);
-  if (hit) {
-    event.waitUntil(update);
-    return hit;
+  const nav = req.mode === 'navigate';
+  const key = nav ? new URL('./', self.registration.scope).href : req;
+  const net = fetch(req, { cache: 'no-cache' }).then((res) => {
+    if (res.ok && res.type === 'basic') cache.put(key, res.clone());
+    return res;
+  });
+  let timer;
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), SHELL_TIMEOUT_MS); });
+  try {
+    return await Promise.race([net, late]);
+  } catch {
+    const hit = await cache.match(key, { ignoreSearch: nav });
+    if (hit) {
+      event.waitUntil(net.catch(() => null)); // la rete lenta aggiorna comunque la cache
+      return hit;
+    }
+    try {
+      return await net;
+    } catch {
+      return new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    }
+  } finally {
+    clearTimeout(timer);
   }
-  return (await update) || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
 
 self.addEventListener('fetch', (e) => {
@@ -70,5 +83,5 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(networkFirst(req, new URL(rel, scope).href));
     return;
   }
-  e.respondWith(shellFirst(req, e));
+  e.respondWith(shellNetworkFirst(req, e));
 });

@@ -34,6 +34,23 @@ Tutti i percorsi sono relativi: il sito funziona sia su `utente.github.io` sia s
 - **iPhone (Safari)**: apri il sito → Condividi → "Aggiungi alla schermata Home".
 - **Android (Chrome)**: apri il sito → menu ⋮ → "Installa app". Una volta installata, compare fra le app di "Condividi": un link condiviso da YouTube, Instagram o TikTok finisce direttamente nei tuoi link.
 
+## App iPhone (TestFlight)
+
+In `ios/` c'è un'app nativa minima (una WKWebView a tutto schermo) che apre il sito: i video partono da soli con l'audio, anche con l'interruttore silenzioso. Gli aggiornamenti del sito arrivano senza rifare l'app. Il progetto Xcode si genera con XcodeGen da `ios/project.yml`; build e invio a TestFlight li fa GitHub Actions su un Mac in cloud.
+
+Serve, una volta sola:
+
+1. Account Apple Developer (a pagamento) con gli accordi accettati in App Store Connect.
+2. Su App Store Connect → App → "+" → Nuova app: iOS, nome "Good Dose", bundle ID `com.darioscafidi.gooddose` (se non compare nell'elenco, registralo prima in developer.apple.com → Identifiers).
+3. App Store Connect → Utenti e accessi → Integrazioni → Chiavi API del team: genera una chiave con ruolo **Admin** (con ruoli inferiori la firma automatica in cloud fallisce) e scarica il file `.p8` (si scarica una sola volta).
+4. Nel repo, Settings → Secrets and variables → Actions, crea i segreti:
+   - `ASC_KEY_ID`: ID della chiave
+   - `ASC_ISSUER_ID`: Issuer ID (in cima alla pagina delle chiavi)
+   - `ASC_KEY_P8`: tutto il contenuto del file `.p8`, righe BEGIN/END comprese
+   - `APPLE_TEAM_ID`: Team ID (developer.apple.com → Account → Membership)
+
+Per fare una build: Actions → "iOS TestFlight" → Run workflow. Dopo l'invio Apple elabora la build per qualche minuto, poi compare in TestFlight; il numero di build è il numero della run. Le build TestFlight scadono dopo 90 giorni: basta lanciarne una nuova.
+
 ## Gesti
 
 Scorri in su per il video dopo. Tocco: audio sì/no. Doppio tocco: salva. Pressione lunga: pausa. Sul computer: frecce su/giù, barra spaziatrice per la pausa, `M` audio, `S` salva.
