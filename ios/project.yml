@@ -1,0 +1,67 @@
+# Spec XcodeGen: in CI `xcodegen generate` crea GoodDose.xcodeproj (non versionato).
+name: GoodDose
+
+options:
+  bundleIdPrefix: com.darioscafidi
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1" # in CI: CURRENT_PROJECT_VERSION=<numero della run>
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: "" # in CI: DEVELOPMENT_TEAM=<team id>
+
+targets:
+  GoodDose:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: GoodDose
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: GoodDose
+        PRODUCT_BUNDLE_IDENTIFIER: com.darioscafidi.gooddose
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: "NO"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: "NO"
+        ENABLE_PREVIEWS: "NO"
+    info:
+      path: GoodDose/Info.plist
+      properties:
+        CFBundleDisplayName: Good Dose
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Dark
+        UIStatusBarHidden: true
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: false
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+
+schemes:
+  GoodDose:
+    build:
+      targets:
+        GoodDose: all
+    run:
+      config: Debug
+    archive:
+      config: Release
