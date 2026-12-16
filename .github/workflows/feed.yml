@@ -48,7 +48,7 @@ jobs:
       - name: Prepara il sito
         run: |
           mkdir -p "$RUNNER_TEMP/site"
-          tar --exclude='./.git' --exclude='./.github' --exclude='./scripts' --exclude='./ios' -cf - . | tar -xf - -C "$RUNNER_TEMP/site"
+          tar --exclude='./.git' --exclude='./.github' --exclude='./scripts' --exclude='./ios' --exclude='./fastlane' --exclude='./Gemfile' --exclude='./Gemfile.lock' --exclude='./vendor' --exclude='./.bundle' --exclude='./.remote-build' --exclude='./.gitignore' -cf - . | tar -xf - -C "$RUNNER_TEMP/site"
 
       - uses: actions/configure-pages@v5
 
