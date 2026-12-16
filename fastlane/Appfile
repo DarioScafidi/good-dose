@@ -1,0 +1,4 @@
+# Identificatori di Good Dose. Il repo è PUBBLICO: niente segreti e niente team id qui.
+# I segreti stanno in fastlane/.env (gitignored) oppure li passa scripts/remote-build/run-one.sh.
+app_identifier("com.darioscafidi.gooddose")     # iOS bundle id
+team_id(ENV["APPLE_TEAM_ID"]) unless ENV["APPLE_TEAM_ID"].to_s.strip.empty?

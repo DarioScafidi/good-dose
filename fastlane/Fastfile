@@ -1,0 +1,219 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Good Dose · Fastfile (app iPhone: contenitore WKWebView del sito)
+#
+#  Lane (dalla root del progetto):
+#    bundle exec fastlane ios registra → registra il bundle id sul portale Apple (una volta)
+#    bundle exec fastlane ios check    → controlla API key e app su App Store Connect, non compila
+#    bundle exec fastlane ios beta     → xcodegen + archivio Xcode firmato → TestFlight
+#    bundle exec fastlane ios upload   → ricarica l'ultimo .ipa (dopo un upload fallito)
+#    bundle exec fastlane ios sblocca  → crittografia + gruppi interni dell'ultima build
+#
+#  Opzioni:  changelog:"testo"  build_number:N
+#
+#  Il progetto ios/GoodDose.xcodeproj NON è versionato: lo genera XcodeGen da
+#  ios/project.yml, che è anche la fonte della versione (MARKETING_VERSION).
+#  Il repo è pubblico: team id e chiavi arrivano solo dall'ambiente
+#  (fastlane/.env oppure scripts/remote-build/run-one.sh).
+# ─────────────────────────────────────────────────────────────────────────────
+
+require "xcodeproj"
+
+fastlane_version "2.228.0"
+default_platform(:ios)
+
+ROOT         = File.expand_path("..", __dir__)
+BUILD_DIR    = File.join(ROOT, "fastlane", "builds")
+IOS_DIR      = File.join(ROOT, "ios")
+PROJECT_YML  = File.join(IOS_DIR, "project.yml")
+IOS_PROJ     = File.join(IOS_DIR, "GoodDose.xcodeproj")
+IOS_SCHEME   = "GoodDose"
+BUNDLE_ID    = "com.darioscafidi.gooddose"
+APP_NAME     = "Good Dose"
+IPA_NAME     = "GoodDose.ipa"
+ULTIMO_BUILD = File.join(BUILD_DIR, "ultimo_build.txt")
+
+def truthy?(v)
+  %w[1 true yes y].include?(v.to_s.strip.downcase)
+end
+
+def require_env!(*names)
+  missing = names.select { |n| ENV[n].to_s.strip.empty? }
+  UI.user_error!("Variabili mancanti (fastlane/.env o .env di Create): #{missing.join(', ')}") unless missing.empty?
+end
+
+def apple_team
+  require_env!("APPLE_TEAM_ID")
+  ENV["APPLE_TEAM_ID"].strip
+end
+
+def key_path
+  File.expand_path(ENV["ASC_KEY_PATH"].to_s, ROOT)
+end
+
+def asc_api_key
+  require_env!("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_KEY_PATH")
+  UI.user_error!("File API key non trovato (ASC_KEY_PATH)") unless File.exist?(key_path)
+  app_store_connect_api_key(key_id: ENV["ASC_KEY_ID"], issuer_id: ENV["ASC_ISSUER_ID"],
+                            key_filepath: key_path, duration: 1200, in_house: false)
+end
+
+def marketing_version
+  v = File.read(PROJECT_YML)[/MARKETING_VERSION:\s*"?([0-9][0-9.]*)"?/, 1]
+  UI.user_error!("MARKETING_VERSION non trovato in ios/project.yml") if v.to_s.empty?
+  v
+end
+
+def ultimo_build_locale
+  File.exist?(ULTIMO_BUILD) ? File.read(ULTIMO_BUILD).to_i : 0
+end
+
+# xcodegen fuori da Bundler, così non eredita BUNDLE_GEMFILE/RUBYOPT.
+def genera_progetto!
+  Bundler.with_unbundled_env { sh("cd '#{IOS_DIR}' && xcodegen generate") }
+  UI.user_error!("xcodegen non ha creato #{IOS_PROJ}") unless File.directory?(IOS_PROJ)
+end
+
+# Scrive build number e team nel progetto appena generato (livello progetto e target),
+# invece di passarli in xcargs: gym ripete xcargs anche nel comando -exportArchive.
+def imposta_progetto!(build_number)
+  proj = Xcodeproj::Project.open(IOS_PROJ)
+  configs = proj.build_configurations + proj.targets.flat_map(&:build_configurations)
+  configs.each do |c|
+    c.build_settings["CURRENT_PROJECT_VERSION"] = build_number.to_s
+    c.build_settings["DEVELOPMENT_TEAM"] = apple_team
+    c.build_settings["CODE_SIGN_STYLE"] = "Automatic"
+  end
+  proj.save
+end
+
+# L'app deve già esistere su App Store Connect: l'API di Apple non permette di crearla.
+def asc_app!
+  app = Spaceship::ConnectAPI::App.find(BUNDLE_ID)
+  return app if app
+  UI.user_error!("APP_ASSENTE: su App Store Connect non c'è un'app con bundle id #{BUNDLE_ID}. " \
+                 "Va creata a mano una volta (App Store Connect → App → + → Nuova app).")
+end
+
+def ultimo_build_testflight
+  latest_testflight_build_number(api_key: lane_context[SharedValues::APP_STORE_CONNECT_API_KEY],
+                                 app_identifier: BUNDLE_ID, initial_build_number: 0).to_i
+rescue StandardError => e
+  UI.important("Non leggo l'ultimo build su TestFlight (#{e.message}): parto da 0")
+  0
+end
+
+# Upload con 3 tentativi: i timeout verso Apple (altool -1001) sono frequenti e passeggeri.
+def carica_su_testflight!(ipa, options)
+  tentativi = 3
+  begin
+    upload_to_testflight(
+      api_key: lane_context[SharedValues::APP_STORE_CONNECT_API_KEY],
+      ipa: ipa,
+      skip_waiting_for_build_processing: true,
+      distribute_external: false,
+      changelog: options[:changelog].to_s.empty? ? nil : options[:changelog]
+    )
+  rescue StandardError => e
+    tentativi -= 1
+    raise if tentativi <= 0 || e.message !~ /timed out|-1001|Did not receive a response|network/i
+    UI.important("Upload fallito per rete, riprovo tra 60s (restano #{tentativi} tentativi)")
+    sleep 60
+    retry
+  end
+end
+
+platform :ios do
+  desc "Registra il bundle id sul portale Apple (serve prima di creare l'app su App Store Connect)"
+  lane :registra do
+    asc_api_key
+    esistente = Spaceship::ConnectAPI::BundleId.find(BUNDLE_ID)
+    if esistente
+      UI.success("BUNDLE_OK: #{BUNDLE_ID} già registrato")
+    else
+      Spaceship::ConnectAPI::BundleId.create(name: APP_NAME, platform: "IOS", identifier: BUNDLE_ID)
+      UI.success("BUNDLE_OK: #{BUNDLE_ID} registrato")
+    end
+    app = Spaceship::ConnectAPI::App.find(BUNDLE_ID)
+    UI.message(app ? "APP_OK: #{app.name}" : "APP_ASSENTE: va creata su App Store Connect")
+  end
+
+  desc "Controlla API key e app su App Store Connect (non compila)"
+  lane :check do
+    asc_api_key
+    app = asc_app!
+    UI.success("APP_OK: #{app.name} (#{BUNDLE_ID}), id #{app.id}")
+    UI.success("ULTIMO_BUILD_TESTFLIGHT: #{ultimo_build_testflight}")
+    UI.success("PROGETTO: versione #{marketing_version}, ultimo build locale #{ultimo_build_locale}")
+  end
+
+  desc "XcodeGen + archivio firmato → TestFlight (solo tester interni)"
+  lane :beta do |options|
+    asc_api_key
+    asc_app!
+
+    n = options[:build_number].to_i
+    n = [ultimo_build_testflight, 0].max + 1 if n <= 0
+
+    genera_progetto!
+    imposta_progetto!(n)
+    UI.success("VERSIONE: #{marketing_version} (#{n})")
+
+    # Firma automatica: con -allowProvisioningUpdates + API key, Xcode crea
+    # certificato (cloud signing) e profilo da solo. Stessi parametri di Create.
+    auth = ["-allowProvisioningUpdates",
+            "-authenticationKeyPath '#{key_path}'",
+            "-authenticationKeyID #{ENV['ASC_KEY_ID']}",
+            "-authenticationKeyIssuerID #{ENV['ASC_ISSUER_ID']}"].join(" ")
+    build_app(
+      project: IOS_PROJ,
+      scheme: IOS_SCHEME,
+      configuration: "Release",
+      export_method: "app-store",
+      xcargs: auth,
+      export_options: { signingStyle: "automatic", teamID: apple_team, uploadSymbols: true,
+                        manageAppVersionAndBuildNumber: false },
+      output_directory: BUILD_DIR,
+      output_name: IPA_NAME,
+      include_bitcode: false,
+      clean: true
+    )
+
+    FileUtils.mkdir_p(BUILD_DIR)
+    File.write(ULTIMO_BUILD, n.to_s)
+    carica_su_testflight!(lane_context[SharedValues::IPA_OUTPUT_PATH], options)
+    UI.success("CARICATA: #{marketing_version} (#{n}) su TestFlight")
+  end
+
+  desc "Ricarica su TestFlight l'ultimo .ipa già compilato"
+  lane :upload do |options|
+    asc_api_key
+    ipa = File.join(BUILD_DIR, IPA_NAME)
+    UI.user_error!("Nessun .ipa in fastlane/builds: lancia ios beta") unless File.exist?(ipa)
+    UI.success("VERSIONE: #{marketing_version} (#{ultimo_build_locale})")
+    carica_su_testflight!(ipa, options)
+    UI.success("CARICATA: #{marketing_version} (#{ultimo_build_locale}) su TestFlight")
+  end
+
+  desc "Sblocca l'ultima build per i tester interni (crittografia + gruppi interni)"
+  lane :sblocca do |options|
+    asc_api_key
+    app = asc_app!
+    n = options[:build_number].to_i
+    n = ultimo_build_locale if n <= 0
+    n = ultimo_build_testflight if n <= 0
+    build = Spaceship::ConnectAPI::Build.all(app_id: app.id, version: marketing_version, build_number: n.to_s,
+                                             includes: "buildBetaDetail,betaGroups").first
+    UI.user_error!("Build #{marketing_version} (#{n}) non trovata su ASC") unless build
+    UI.message("STATO_BUILD: processing=#{build.processing_state} crittografia=#{build.uses_non_exempt_encryption.inspect}")
+    if build.uses_non_exempt_encryption.nil?
+      build.update(attributes: { usesNonExemptEncryption: false })
+      UI.success("FIX: dichiarata crittografia esente")
+    end
+    gruppi = app.get_beta_groups.select(&:is_internal_group)
+    gia = (build.respond_to?(:beta_groups) ? (build.beta_groups || []) : []).map(&:id)
+    da_aggiungere = gruppi.reject { |g| g.has_access_to_all_builds || gia.include?(g.id) }
+    build.add_beta_groups(beta_groups: da_aggiungere) unless da_aggiungere.empty?
+    UI.important("NESSUN_GRUPPO_INTERNO: crea un gruppo di tester interni su ASC") if gruppi.empty?
+    UI.message("GRUPPI_INTERNI: " + gruppi.map(&:name).join(", "))
+  end
+end
