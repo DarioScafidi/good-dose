@@ -1,6 +1,66 @@
 {
- "generated": "2027-01-01T16:41:42Z",
+ "generated": "2027-01-01T22:43:59Z",
  "items": [
+  {
+   "id": "m9s3IMjJkEo",
+   "kind": "short",
+   "title": "La tua AUTO è in questa LISTA? Rischi 700 euro di MULTA!",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2027-01-01T21:00:28.000Z",
+   "views": 3641,
+   "likes": 174
+  },
+  {
+   "id": "twpljuBzvuY",
+   "kind": "video",
+   "title": "Zelenskyy vs Putin: What their New Year's speeches reveal | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2027-01-01T20:30:04.000Z",
+   "views": 10353,
+   "likes": 266
+  },
+  {
+   "id": "y7SdK0d4Spw",
+   "kind": "short",
+   "title": "Israeli attacks kill at least 18 Gazans on New Year's Day | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2027-01-01T20:01:00.000Z",
+   "views": 1153,
+   "likes": 83
+  },
+  {
+   "id": "Zoh8N1wibu4",
+   "kind": "video",
+   "title": "EU ban on Russian LNG imports comes into effect | DW News",
+   "channel": "DW News",
+   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+   "topic": "geopolitica",
+   "lang": "en",
+   "published": "2027-01-01T18:38:46.000Z",
+   "views": 31646,
+   "likes": 310
+  },
+  {
+   "id": "_nvgpoSDCZc",
+   "kind": "video",
+   "title": "Il piano della CINA per conquistare il MONDO: la NUOVA via della SETA",
+   "channel": "Starting Finance",
+   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
+   "topic": "crescita",
+   "lang": "it",
+   "published": "2027-01-01T17:00:20.000Z",
+   "views": 39357,
+   "likes": 864
+  },
   {
    "id": "3saZCC4PmvU",
    "kind": "short",
@@ -10,8 +70,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2027-01-01T15:45:21.000Z",
-   "views": 890,
-   "likes": 37
+   "views": 13084,
+   "likes": 554
   },
   {
    "id": "JESeBmTINdg",
@@ -22,8 +82,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2027-01-01T15:25:47.000Z",
-   "views": 3805,
-   "likes": 175
+   "views": 65231,
+   "likes": 545
   },
   {
    "id": "aJzbYdFsq5A",
@@ -34,8 +94,8 @@
    "topic": "crescita",
    "lang": "en",
    "published": "2027-01-01T14:00:18.000Z",
-   "views": 6315,
-   "likes": 149
+   "views": 30753,
+   "likes": 306
   },
   {
    "id": "GVuYuWbZRK8",
@@ -46,8 +106,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2027-01-01T13:04:37.000Z",
-   "views": 3023,
-   "likes": 93
+   "views": 8545,
+   "likes": 153
   },
   {
    "id": "Axq9J1WHMzM",
@@ -58,8 +118,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2027-01-01T11:00:22.000Z",
-   "views": 11859,
-   "likes": 480
+   "views": 30352,
+   "likes": 731
   },
   {
    "id": "tDLiUSVH114",
@@ -70,8 +130,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2027-01-01T08:30:04.000Z",
-   "views": 5630,
-   "likes": 220
+   "views": 8638,
+   "likes": 344
   },
   {
    "id": "ap28-cLvdiY",
@@ -82,8 +142,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2027-01-01T06:23:42.000Z",
-   "views": 131267,
-   "likes": 835
+   "views": 186165,
+   "likes": 1013
   },
   {
    "id": "uNQMc02aoUA",
@@ -94,20 +154,20 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2027-01-01T05:33:40.000Z",
-   "views": 11591,
-   "likes": 286
+   "views": 15859,
+   "likes": 342
   },
   {
    "id": "xnKEQuLL0pU",
    "kind": "short",
-   "title": "Fireworks light up the world as 2027 begins",
+   "title": "Fireworks light up the world as 2027 begins | DW News",
    "channel": "DW News",
    "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
    "topic": "geopolitica",
    "lang": "en",
    "published": "2027-01-01T02:05:51.000Z",
-   "views": 27182,
-   "likes": 503
+   "views": 31888,
+   "likes": 532
   },
   {
    "id": "Z7BXiiSCQfw",
@@ -118,32 +178,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-31T23:42:30.000Z",
-   "views": 6516,
-   "likes": 103
-  },
-  {
-   "id": "aE-cBZMVbdU",
-   "kind": "video",
-   "title": "Why Trump is banning Chinese cars from the US until 2042 | DW News",
-   "channel": "DW News",
-   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
-   "topic": "geopolitica",
-   "lang": "en",
-   "published": "2026-12-31T21:15:11.000Z",
-   "views": 253623,
-   "likes": 1200
-  },
-  {
-   "id": "O25-LFKYsU0",
-   "kind": "video",
-   "title": "Ukraine war: Is there any hope for peace in 2027? | DW News",
-   "channel": "DW News",
-   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
-   "topic": "geopolitica",
-   "lang": "en",
-   "published": "2026-12-31T20:15:14.000Z",
-   "views": 19134,
-   "likes": 91
+   "views": 7408,
+   "likes": 114
   },
   {
    "id": "NzTln1ov6-M",
@@ -154,8 +190,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-31T19:30:27.000Z",
-   "views": 13295,
-   "likes": 165
+   "views": 16777,
+   "likes": 181
   },
   {
    "id": "r9-kQ8scmZI",
@@ -166,8 +202,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-31T19:06:45.000Z",
-   "views": 218324,
-   "likes": 5157
+   "views": 251518,
+   "likes": 5834
   },
   {
    "id": "gLNUS4H859A",
@@ -178,8 +214,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-31T17:00:01.000Z",
-   "views": 7968,
-   "likes": 255
+   "views": 8915,
+   "likes": 290
   },
   {
    "id": "OT0yzUL4fTk",
@@ -190,8 +226,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-31T16:45:29.000Z",
-   "views": 14541,
-   "likes": 303
+   "views": 16319,
+   "likes": 336
   },
   {
    "id": "KdYu_tYctlw",
@@ -202,20 +238,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-31T15:00:26.000Z",
-   "views": 26707,
-   "likes": 179
-  },
-  {
-   "id": "RY82EWcXEdo",
-   "kind": "short",
-   "title": "Berlin police are on high alert ahead of New Year’s Eve | DW News",
-   "channel": "DW News",
-   "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
-   "topic": "geopolitica",
-   "lang": "en",
-   "published": "2026-12-31T14:45:06.000Z",
-   "views": 44900,
-   "likes": 854
+   "views": 30379,
+   "likes": 201
   },
   {
    "id": "kHhMChL5h50",
@@ -226,8 +250,8 @@
    "topic": "geopolitica",
    "lang": "it",
    "published": "2026-12-31T11:30:05.000Z",
-   "views": 403394,
-   "likes": 7719
+   "views": 467937,
+   "likes": 8684
   },
   {
    "id": "NMG2YPQZTSs",
@@ -238,8 +262,8 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-31T11:00:27.000Z",
-   "views": 39336,
-   "likes": 507
+   "views": 46445,
+   "likes": 559
   },
   {
    "id": "fVsKzRb2n1A",
@@ -250,8 +274,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-31T11:00:08.000Z",
-   "views": 5616,
-   "likes": 271
+   "views": 6118,
+   "likes": 299
   },
   {
    "id": "ZMi5UMp2ehA",
@@ -262,8 +286,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-31T11:00:05.000Z",
-   "views": 1457,
-   "likes": 106
+   "views": 1578,
+   "likes": 111
   },
   {
    "id": "wcggb08BiX4",
@@ -274,8 +298,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-31T10:15:08.000Z",
-   "views": 201244,
-   "likes": 4607
+   "views": 226551,
+   "likes": 5042
   },
   {
    "id": "-314RuwLCJI",
@@ -286,8 +310,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-31T10:00:24.000Z",
-   "views": 7793,
-   "likes": 161
+   "views": 9427,
+   "likes": 183
   },
   {
    "id": "gACCSNTDl-c",
@@ -298,8 +322,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-31T07:00:26.000Z",
-   "views": 26522,
-   "likes": 2606
+   "views": 28147,
+   "likes": 2723
   },
   {
    "id": "_lvztttSpS8",
@@ -310,8 +334,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-31T02:23:14.000Z",
-   "views": 3583733,
-   "likes": 42440
+   "views": 4126237,
+   "likes": 48059
   },
   {
    "id": "6k27vHspv9Q",
@@ -322,8 +346,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-30T17:30:20.000Z",
-   "views": 86784,
-   "likes": 1398
+   "views": 91599,
+   "likes": 1453
   },
   {
    "id": "CA8YFEUsQAQ",
@@ -334,7 +358,7 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-30T17:00:18.000Z",
-   "views": 1260,
+   "views": 1320,
    "likes": 15
   },
   {
@@ -346,8 +370,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-30T17:00:14.000Z",
-   "views": 41587,
-   "likes": 1070
+   "views": 45525,
+   "likes": 1131
   },
   {
    "id": "vPnbPv_6GfU",
@@ -358,8 +382,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-30T17:00:11.000Z",
-   "views": 1722,
-   "likes": 59
+   "views": 1775,
+   "likes": 60
   },
   {
    "id": "BNmd3Idxx24",
@@ -370,8 +394,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-30T16:00:16.000Z",
-   "views": 35114,
-   "likes": 375
+   "views": 36605,
+   "likes": 388
   },
   {
    "id": "_dhUH31zlto",
@@ -382,8 +406,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-30T11:00:18.000Z",
-   "views": 208780,
-   "likes": 6396
+   "views": 223358,
+   "likes": 6723
   },
   {
    "id": "oF0_dDHWT8A",
@@ -394,8 +418,8 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-30T10:00:29.000Z",
-   "views": 6601,
-   "likes": 169
+   "views": 6724,
+   "likes": 171
   },
   {
    "id": "PLP_kB6niZQ",
@@ -406,8 +430,8 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-30T01:15:34.000Z",
-   "views": 69070,
-   "likes": 1690
+   "views": 71195,
+   "likes": 1720
   },
   {
    "id": "PTllXbHx4zA",
@@ -430,8 +454,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-29T17:30:11.000Z",
-   "views": 325431,
-   "likes": 3888
+   "views": 338742,
+   "likes": 4023
   },
   {
    "id": "ktWARNTvedg",
@@ -442,7 +466,7 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-29T17:00:31.000Z",
-   "views": 1915,
+   "views": 1932,
    "likes": 106
   },
   {
@@ -454,8 +478,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-29T17:00:17.000Z",
-   "views": 14191,
-   "likes": 588
+   "views": 14467,
+   "likes": 591
   },
   {
    "id": "3ENWTiXvEiI",
@@ -466,8 +490,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-29T14:00:18.000Z",
-   "views": 49562,
-   "likes": 485
+   "views": 50666,
+   "likes": 490
   },
   {
    "id": "iUm4vacnYY0",
@@ -478,7 +502,7 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-29T11:00:25.000Z",
-   "views": 6059,
+   "views": 6104,
    "likes": 142
   },
   {
@@ -490,7 +514,7 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-29T11:00:14.000Z",
-   "views": 1183,
+   "views": 1193,
    "likes": 14
   },
   {
@@ -502,8 +526,8 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-29T08:00:33.000Z",
-   "views": 27526,
-   "likes": 509
+   "views": 27842,
+   "likes": 516
   },
   {
    "id": "ll0A_kV-nbQ",
@@ -514,8 +538,8 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-29T07:30:39.000Z",
-   "views": 16015,
-   "likes": 129
+   "views": 16223,
+   "likes": 130
   },
   {
    "id": "a83exyoAYEA",
@@ -526,8 +550,8 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-29T01:15:15.000Z",
-   "views": 84618,
-   "likes": 1910
+   "views": 85014,
+   "likes": 1915
   },
   {
    "id": "tQ5V7siyGGw",
@@ -538,8 +562,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-28T18:06:25.000Z",
-   "views": 467880,
-   "likes": 7974
+   "views": 475312,
+   "likes": 8103
   },
   {
    "id": "OIGdQtZN31s",
@@ -550,8 +574,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-28T17:30:09.000Z",
-   "views": 479353,
-   "likes": 5847
+   "views": 491507,
+   "likes": 5969
   },
   {
    "id": "Gyc3ciTX8H0",
@@ -562,8 +586,8 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-28T17:04:59.000Z",
-   "views": 9824,
-   "likes": 167
+   "views": 9946,
+   "likes": 169
   },
   {
    "id": "Eu3gDFLfk8s",
@@ -574,8 +598,8 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-28T17:04:50.000Z",
-   "views": 44692,
-   "likes": 941
+   "views": 45255,
+   "likes": 947
   },
   {
    "id": "tFQAiGq-4CI",
@@ -586,8 +610,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-28T17:00:23.000Z",
-   "views": 32901,
-   "likes": 982
+   "views": 33546,
+   "likes": 994
   },
   {
    "id": "0FRBmUw_sCI",
@@ -598,8 +622,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-28T17:00:12.000Z",
-   "views": 2047,
-   "likes": 114
+   "views": 2074,
+   "likes": 117
   },
   {
    "id": "QlVjVxVPxmg",
@@ -610,8 +634,8 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-28T17:00:00.000Z",
-   "views": 728,
-   "likes": 7
+   "views": 736,
+   "likes": 8
   },
   {
    "id": "xbdXeSlA2JQ",
@@ -622,8 +646,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-28T15:08:10.000Z",
-   "views": 18960,
-   "likes": 385
+   "views": 19167,
+   "likes": 387
   },
   {
    "id": "0RWuY32Ctgg",
@@ -634,7 +658,7 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-28T12:53:27.000Z",
-   "views": 409,
+   "views": 422,
    "likes": 3
   },
   {
@@ -646,7 +670,7 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-28T12:51:22.000Z",
-   "views": 378,
+   "views": 392,
    "likes": 2
   },
   {
@@ -658,8 +682,8 @@
    "topic": "geopolitica",
    "lang": "it",
    "published": "2026-12-28T12:02:37.000Z",
-   "views": 518559,
-   "likes": 7464
+   "views": 528098,
+   "likes": 7558
   },
   {
    "id": "WqZxSlQdUEc",
@@ -670,8 +694,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-28T11:29:32.000Z",
-   "views": 9761,
-   "likes": 289
+   "views": 10006,
+   "likes": 292
   },
   {
    "id": "av7JEQubkIo",
@@ -682,8 +706,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-28T11:01:32.000Z",
-   "views": 168187,
-   "likes": 3332
+   "views": 172748,
+   "likes": 3389
   },
   {
    "id": "PP7aZ2UyRCI",
@@ -694,7 +718,7 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-28T10:00:30.000Z",
-   "views": 2508,
+   "views": 2512,
    "likes": 78
   },
   {
@@ -706,8 +730,8 @@
    "topic": "politica",
    "lang": "en",
    "published": "2026-12-28T10:00:13.000Z",
-   "views": 275614,
-   "likes": 3576
+   "views": 280549,
+   "likes": 3616
   },
   {
    "id": "aRWLvcdxJtY",
@@ -718,8 +742,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-27T21:54:10.000Z",
-   "views": 179010,
-   "likes": 7661
+   "views": 183335,
+   "likes": 7779
   },
   {
    "id": "WSLotUrr9bU",
@@ -730,8 +754,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-27T18:00:21.000Z",
-   "views": 2441668,
-   "likes": 19069
+   "views": 2507591,
+   "likes": 19538
   },
   {
    "id": "rkK0JwtYNsY",
@@ -742,8 +766,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-27T17:00:21.000Z",
-   "views": 2362,
-   "likes": 134
+   "views": 2374,
+   "likes": 135
   },
   {
    "id": "ssKKTCBfm6s",
@@ -754,8 +778,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-27T17:00:20.000Z",
-   "views": 47099,
-   "likes": 1543
+   "views": 47298,
+   "likes": 1547
   },
   {
    "id": "nbc65cx9hc0",
@@ -766,7 +790,7 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-27T16:17:39.000Z",
-   "views": 30859,
+   "views": 30975,
    "likes": 533
   },
   {
@@ -778,7 +802,7 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-27T13:00:31.000Z",
-   "views": 1084,
+   "views": 1090,
    "likes": 30
   },
   {
@@ -790,8 +814,8 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-27T10:00:34.000Z",
-   "views": 66871,
-   "likes": 1213
+   "views": 67989,
+   "likes": 1248
   },
   {
    "id": "ZErOHKnn_UM",
@@ -802,8 +826,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-26T17:00:08.000Z",
-   "views": 20468,
-   "likes": 662
+   "views": 20538,
+   "likes": 664
   },
   {
    "id": "UbJ6Hz7OJO0",
@@ -814,7 +838,7 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-26T17:00:03.000Z",
-   "views": 5636,
+   "views": 5722,
    "likes": 171
   },
   {
@@ -826,8 +850,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-26T16:00:33.000Z",
-   "views": 73449,
-   "likes": 1065
+   "views": 74010,
+   "likes": 1071
   },
   {
    "id": "1x1TossjYcQ",
@@ -838,7 +862,7 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-26T14:30:16.000Z",
-   "views": 9891,
+   "views": 9913,
    "likes": 363
   },
   {
@@ -850,8 +874,8 @@
    "topic": "geopolitica",
    "lang": "it",
    "published": "2026-12-26T11:21:54.000Z",
-   "views": 562359,
-   "likes": 9495
+   "views": 567697,
+   "likes": 9565
   },
   {
    "id": "-XP__XwGRVE",
@@ -862,8 +886,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-26T11:00:15.000Z",
-   "views": 88066,
-   "likes": 2172
+   "views": 88649,
+   "likes": 2188
   },
   {
    "id": "i7cGwjQCk64",
@@ -874,8 +898,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-26T09:19:22.000Z",
-   "views": 2407,
-   "likes": 14
+   "views": 2425,
+   "likes": 15
   },
   {
    "id": "gizPI5W0L4g",
@@ -886,8 +910,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-26T07:06:07.000Z",
-   "views": 20652,
-   "likes": 278
+   "views": 20840,
+   "likes": 281
   },
   {
    "id": "S2-W7iqyVp4",
@@ -898,8 +922,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-25T17:00:26.000Z",
-   "views": 510754,
-   "likes": 5268
+   "views": 514203,
+   "likes": 5313
   },
   {
    "id": "rZiFLN3CVIE",
@@ -910,7 +934,7 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-25T17:00:25.000Z",
-   "views": 2645,
+   "views": 2655,
    "likes": 139
   },
   {
@@ -922,20 +946,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-25T15:56:04.000Z",
-   "views": 615101,
-   "likes": 8369
-  },
-  {
-   "id": "o9Z6dyqkPrw",
-   "kind": "short",
-   "title": "SKYDIVE: l'app di OPEN AI che vuole CAMBIARE TUTTO",
-   "channel": "Starting Finance",
-   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
-   "topic": "crescita",
-   "lang": "it",
-   "published": "2026-12-25T11:00:33.000Z",
-   "views": 6456,
-   "likes": 268
+   "views": 617073,
+   "likes": 8392
   },
   {
    "id": "QW6a3Ovty44",
@@ -946,8 +958,8 @@
    "topic": "crescita",
    "lang": "en",
    "published": "2026-12-24T20:30:34.000Z",
-   "views": 225788,
-   "likes": 2448
+   "views": 230425,
+   "likes": 2501
   },
   {
    "id": "0m_ksWy_J9c",
@@ -958,8 +970,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-24T19:59:42.000Z",
-   "views": 22191,
-   "likes": 268
+   "views": 22247,
+   "likes": 269
   },
   {
    "id": "E6c2S6_e4KY",
@@ -970,7 +982,7 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-24T17:00:21.000Z",
-   "views": 3094,
+   "views": 3109,
    "likes": 101
   },
   {
@@ -982,7 +994,7 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-24T16:44:59.000Z",
-   "views": 7663,
+   "views": 7683,
    "likes": 89
   },
   {
@@ -994,8 +1006,8 @@
    "topic": "crescita",
    "lang": "it",
    "published": "2026-12-24T16:00:50.000Z",
-   "views": 89839,
-   "likes": 1213
+   "views": 90156,
+   "likes": 1218
   },
   {
    "id": "ynmNgDzwTh4",
@@ -1006,8 +1018,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-24T15:23:40.000Z",
-   "views": 30392,
-   "likes": 604
+   "views": 30416,
+   "likes": 605
   },
   {
    "id": "NcjogL087yU",
@@ -1018,8 +1030,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-24T15:00:19.000Z",
-   "views": 790817,
-   "likes": 5524
+   "views": 800438,
+   "likes": 5576
   },
   {
    "id": "WCQb6gdRYUc",
@@ -1030,7 +1042,7 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-24T11:00:08.000Z",
-   "views": 23752,
+   "views": 23785,
    "likes": 1012
   },
   {
@@ -1042,8 +1054,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-24T06:00:08.000Z",
-   "views": 20620,
-   "likes": 1089
+   "views": 20807,
+   "likes": 1091
   },
   {
    "id": "ne_QIGpMDXU",
@@ -1054,7 +1066,7 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-23T22:07:33.000Z",
-   "views": 22044,
+   "views": 22094,
    "likes": 534
   },
   {
@@ -1066,8 +1078,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-23T18:57:32.000Z",
-   "views": 127682,
-   "likes": 2990
+   "views": 128564,
+   "likes": 3004
   },
   {
    "id": "CrNasB41vL0",
@@ -1078,8 +1090,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-23T18:31:54.000Z",
-   "views": 143386,
-   "likes": 5149
+   "views": 143471,
+   "likes": 5150
   },
   {
    "id": "MEsm6wv-aY0",
@@ -1090,8 +1102,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-23T17:30:09.000Z",
-   "views": 164151,
-   "likes": 3145
+   "views": 164961,
+   "likes": 3154
   },
   {
    "id": "MOLlKVXH5N4",
@@ -1114,8 +1126,8 @@
    "topic": "geopolitica",
    "lang": "it",
    "published": "2026-12-23T11:21:43.000Z",
-   "views": 502824,
-   "likes": 9454
+   "views": 505262,
+   "likes": 9481
   },
   {
    "id": "Dbe74IWj4U0",
@@ -1126,7 +1138,7 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-23T11:00:18.000Z",
-   "views": 40155,
+   "views": 40242,
    "likes": 987
   },
   {
@@ -1138,7 +1150,7 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-23T07:00:32.000Z",
-   "views": 3212,
+   "views": 3235,
    "likes": 49
   },
   {
@@ -1150,8 +1162,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-23T06:59:57.000Z",
-   "views": 1168516,
-   "likes": 25833
+   "views": 1170358,
+   "likes": 25856
   },
   {
    "id": "CNhu6xtMgdQ",
@@ -1162,7 +1174,7 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-23T06:00:29.000Z",
-   "views": 34244,
+   "views": 34506,
    "likes": 1926
   },
   {
@@ -1174,7 +1186,7 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-22T20:41:20.000Z",
-   "views": 561095,
+   "views": 561166,
    "likes": 15431
   },
   {
@@ -1186,8 +1198,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-22T20:12:56.000Z",
-   "views": 2839985,
-   "likes": 28437
+   "views": 2844347,
+   "likes": 28465
   },
   {
    "id": "DUvM458rSL4",
@@ -1198,8 +1210,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-22T17:09:08.000Z",
-   "views": 132663,
-   "likes": 2344
+   "views": 132981,
+   "likes": 2348
   },
   {
    "id": "v5Uqw_HnVL4",
@@ -1210,8 +1222,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-22T16:30:30.000Z",
-   "views": 404961,
-   "likes": 3572
+   "views": 408595,
+   "likes": 3597
   },
   {
    "id": "ngjMB3Cq8tk",
@@ -1222,8 +1234,8 @@
    "topic": "crescita",
    "lang": "en",
    "published": "2026-12-22T16:01:20.000Z",
-   "views": 907632,
-   "likes": 9505
+   "views": 911789,
+   "likes": 9547
   },
   {
    "id": "pNjjGAveNsg",
@@ -1234,7 +1246,7 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-22T15:51:33.000Z",
-   "views": 36638,
+   "views": 36657,
    "likes": 804
   },
   {
@@ -1246,7 +1258,7 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-22T14:00:38.000Z",
-   "views": 76429,
+   "views": 76687,
    "likes": 850
   },
   {
@@ -1258,8 +1270,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-22T13:00:23.000Z",
-   "views": 13425,
-   "likes": 191
+   "views": 13467,
+   "likes": 192
   },
   {
    "id": "4-K2f2nm6WY",
@@ -1270,8 +1282,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-22T12:00:17.000Z",
-   "views": 43817,
-   "likes": 2078
+   "views": 43915,
+   "likes": 2079
   },
   {
    "id": "jJLm0ET2v4s",
@@ -1282,8 +1294,8 @@
    "topic": "politica",
    "lang": "en",
    "published": "2026-12-22T10:00:14.000Z",
-   "views": 370689,
-   "likes": 4045
+   "views": 370987,
+   "likes": 4048
   },
   {
    "id": "4eHPK8FvXtw",
@@ -1294,8 +1306,8 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-22T09:26:42.000Z",
-   "views": 53898,
-   "likes": 1127
+   "views": 54151,
+   "likes": 1130
   },
   {
    "id": "tU_-KEY8cmE",
@@ -1306,8 +1318,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-22T06:00:39.000Z",
-   "views": 27277,
-   "likes": 1366
+   "views": 27570,
+   "likes": 1368
   },
   {
    "id": "_GEewY9Vfow",
@@ -1318,8 +1330,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-21T21:45:55.000Z",
-   "views": 133450,
-   "likes": 4727
+   "views": 133473,
+   "likes": 4729
   },
   {
    "id": "04MpTEsSTHE",
@@ -1330,8 +1342,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-21T20:12:46.000Z",
-   "views": 2066794,
-   "likes": 21207
+   "views": 2068971,
+   "likes": 21217
   },
   {
    "id": "aivm__rUAMM",
@@ -1342,7 +1354,7 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-21T18:15:05.000Z",
-   "views": 7034,
+   "views": 7041,
    "likes": 30
   },
   {
@@ -1366,8 +1378,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-21T16:59:51.000Z",
-   "views": 361278,
-   "likes": 6967
+   "views": 362653,
+   "likes": 6983
   },
   {
    "id": "-ljVR0gZx0k",
@@ -1378,7 +1390,7 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-21T13:00:05.000Z",
-   "views": 15116,
+   "views": 15126,
    "likes": 303
   },
   {
@@ -1390,7 +1402,7 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-21T13:00:05.000Z",
-   "views": 18341,
+   "views": 18358,
    "likes": 331
   },
   {
@@ -1402,8 +1414,8 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-21T12:11:49.000Z",
-   "views": 21644,
-   "likes": 1135
+   "views": 21669,
+   "likes": 1136
   },
   {
    "id": "alhryKN-2yQ",
@@ -1414,8 +1426,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-21T11:02:11.000Z",
-   "views": 129564,
-   "likes": 3410
+   "views": 130069,
+   "likes": 3423
   },
   {
    "id": "2GwDbM4-fGI",
@@ -1426,8 +1438,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-21T11:00:04.000Z",
-   "views": 821991,
-   "likes": 22035
+   "views": 829160,
+   "likes": 22138
   },
   {
    "id": "LKDKReGdDeo",
@@ -1438,8 +1450,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-20T18:00:22.000Z",
-   "views": 524273,
-   "likes": 3930
+   "views": 525829,
+   "likes": 3939
   },
   {
    "id": "KZIC66waN_g",
@@ -1462,8 +1474,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-20T14:20:31.000Z",
-   "views": 153549,
-   "likes": 1834
+   "views": 153852,
+   "likes": 1840
   },
   {
    "id": "EBEBYsm0ncA",
@@ -1474,8 +1486,8 @@
    "topic": "geopolitica",
    "lang": "it",
    "published": "2026-12-20T09:46:25.000Z",
-   "views": 241657,
-   "likes": 6639
+   "views": 242014,
+   "likes": 6645
   },
   {
    "id": "3edb4xqo-k4",
@@ -1486,8 +1498,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-19T15:00:10.000Z",
-   "views": 1221886,
-   "likes": 16368
+   "views": 1227015,
+   "likes": 16416
   },
   {
    "id": "ijacj7Dp0wY",
@@ -1498,8 +1510,8 @@
    "topic": "politica",
    "lang": "en",
    "published": "2026-12-19T10:00:38.000Z",
-   "views": 439497,
-   "likes": 4552
+   "views": 440076,
+   "likes": 4560
   },
   {
    "id": "I0wufgGa6VI",
@@ -1510,8 +1522,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-18T17:06:49.000Z",
-   "views": 2620765,
-   "likes": 23869
+   "views": 2625733,
+   "likes": 23886
   },
   {
    "id": "BQys6PB2bJc",
@@ -1534,8 +1546,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-18T15:30:28.000Z",
-   "views": 27202,
-   "likes": 373
+   "views": 27218,
+   "likes": 372
   },
   {
    "id": "GjPUCgL7YdA",
@@ -1546,8 +1558,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-18T15:15:01.000Z",
-   "views": 181761,
-   "likes": 2299
+   "views": 182133,
+   "likes": 2301
   },
   {
    "id": "4vUNqOeOVos",
@@ -1558,8 +1570,8 @@
    "topic": "crescita",
    "lang": "en",
    "published": "2026-12-18T14:00:25.000Z",
-   "views": 181996,
-   "likes": 1588
+   "views": 182792,
+   "likes": 1601
   },
   {
    "id": "ktygDFEXmF0",
@@ -1570,7 +1582,7 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-18T13:00:29.000Z",
-   "views": 19785,
+   "views": 19800,
    "likes": 410
   },
   {
@@ -1582,7 +1594,7 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-18T12:11:20.000Z",
-   "views": 7857,
+   "views": 7858,
    "likes": 401
   },
   {
@@ -1594,8 +1606,8 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-18T10:08:34.000Z",
-   "views": 131871,
-   "likes": 2495
+   "views": 132721,
+   "likes": 2501
   },
   {
    "id": "ADC4HXWVLnE",
@@ -1618,7 +1630,7 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-17T21:18:39.000Z",
-   "views": 24017,
+   "views": 24030,
    "likes": 795
   },
   {
@@ -1642,8 +1654,8 @@
    "topic": "crescita",
    "lang": "en",
    "published": "2026-12-17T16:00:08.000Z",
-   "views": 1095017,
-   "likes": 13170
+   "views": 1100196,
+   "likes": 13219
   },
   {
    "id": "khTAIfyg4v4",
@@ -1654,7 +1666,7 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-17T15:30:25.000Z",
-   "views": 4159,
+   "views": 4162,
    "likes": 232
   },
   {
@@ -1666,7 +1678,7 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-17T13:00:19.000Z",
-   "views": 19215,
+   "views": 19221,
    "likes": 474
   },
   {
@@ -1678,7 +1690,7 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-17T11:01:19.000Z",
-   "views": 22762,
+   "views": 22831,
    "likes": 1206
   },
   {
@@ -1690,8 +1702,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-16T21:15:00.000Z",
-   "views": 1895886,
-   "likes": 23752
+   "views": 1896643,
+   "likes": 23760
   },
   {
    "id": "YyrA8VNj71I",
@@ -1702,8 +1714,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-16T19:52:22.000Z",
-   "views": 513536,
-   "likes": 4240
+   "views": 513814,
+   "likes": 4249
   },
   {
    "id": "ElVSJc7ya7c",
@@ -1714,8 +1726,8 @@
    "topic": "geopolitica",
    "lang": "en",
    "published": "2026-12-16T17:53:00.000Z",
-   "views": 545818,
-   "likes": 6960
+   "views": 547378,
+   "likes": 6970
   },
   {
    "id": "ePvpdsQUFqQ",
@@ -1726,8 +1738,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-16T14:00:33.000Z",
-   "views": 111950,
-   "likes": 1370
+   "views": 112050,
+   "likes": 1371
   },
   {
    "id": "VNEms2ewa8o",
@@ -1738,8 +1750,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-16T12:00:37.000Z",
-   "views": 26626,
-   "likes": 1474
+   "views": 26713,
+   "likes": 1477
   },
   {
    "id": "WsdgTvE8N4A",
@@ -1750,8 +1762,8 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-16T10:26:22.000Z",
-   "views": 426323,
-   "likes": 5901
+   "views": 426798,
+   "likes": 5903
   },
   {
    "id": "RTBn0fHG6Ns",
@@ -1762,8 +1774,8 @@
    "topic": "politica",
    "lang": "it",
    "published": "2026-12-16T10:22:56.000Z",
-   "views": 14360,
-   "likes": 527
+   "views": 14383,
+   "likes": 529
   },
   {
    "id": "YozUzZbMO9s",
@@ -1774,8 +1786,8 @@
    "topic": "innovazione",
    "lang": "it",
    "published": "2026-12-16T06:00:29.000Z",
-   "views": 60728,
-   "likes": 2091
+   "views": 60842,
+   "likes": 2092
   },
   {
    "id": "j2IWjZe09q8",
@@ -1786,8 +1798,8 @@
    "topic": "crescita",
    "lang": "en",
    "published": "2026-12-15T16:00:06.000Z",
-   "views": 207841,
-   "likes": 2924
+   "views": 208125,
+   "likes": 2928
   },
   {
    "id": "h_eoe--f5Jk",
@@ -1798,8 +1810,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-15T15:00:07.000Z",
-   "views": 11353389,
-   "likes": 170492
+   "views": 11382618,
+   "likes": 170746
   },
   {
    "id": "QazQbr7aFWo",
@@ -1810,8 +1822,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-15T14:00:07.000Z",
-   "views": 635806,
-   "likes": 16030
+   "views": 637266,
+   "likes": 16048
   },
   {
    "id": "OvlxQGTuwow",
@@ -1822,7 +1834,7 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-15T12:39:27.000Z",
-   "views": 263595,
+   "views": 263716,
    "likes": 3739
   },
   {
@@ -1846,8 +1858,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-14T19:34:37.000Z",
-   "views": 134549,
-   "likes": 2748
+   "views": 134606,
+   "likes": 2751
   },
   {
    "id": "D3EnpVAk3Hc",
@@ -1858,8 +1870,8 @@
    "topic": "tech",
    "lang": "it",
    "published": "2026-12-14T17:00:02.000Z",
-   "views": 57347,
-   "likes": 1506
+   "views": 57443,
+   "likes": 1507
   },
   {
    "id": "5zKxTSua1Ag",
@@ -1870,7 +1882,7 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-14T11:30:11.000Z",
-   "views": 26375,
+   "views": 26383,
    "likes": 395
   },
   {
@@ -1882,8 +1894,8 @@
    "topic": "politica",
    "lang": "en",
    "published": "2026-12-14T09:30:06.000Z",
-   "views": 375775,
-   "likes": 3092
+   "views": 376284,
+   "likes": 3093
   },
   {
    "id": "aFuxCaSKZKo",
@@ -1894,7 +1906,7 @@
    "topic": "tech",
    "lang": "en",
    "published": "2026-12-13T14:00:01.000Z",
-   "views": 28775,
+   "views": 28784,
    "likes": 519
   },
   {
@@ -1906,20 +1918,8 @@
    "topic": "innovazione",
    "lang": "en",
    "published": "2026-12-12T16:04:26.000Z",
-   "views": 1199240,
-   "likes": 16421
-  },
-  {
-   "id": "ENOYHsFv4iE",
-   "kind": "video",
-   "title": "Come i MORATTI hanno costruito l’impero del PETROLIO ITALIANO",
-   "channel": "Starting Finance",
-   "channelId": "UCBahpZUV9wGy0ZdiVL2rqCA",
-   "topic": "crescita",
-   "lang": "it",
-   "published": "2026-12-11T17:00:36.000Z",
-   "views": 129483,
-   "likes": 1685
+   "views": 1202826,
+   "likes": 16460
   }
  ]
 }
